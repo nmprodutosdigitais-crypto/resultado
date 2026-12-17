@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portal Escolar | Resultados</title>
+  <title>Portal Elouf | Centro Educa Mais Deputado José Ribamar Elouf</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,13 +22,21 @@
       --card: #ffffff;
       --green: #146c43;
       --green-bg: #e8f5ee;
+      --teal: #0f5c52;
+      --teal-bg: #e6f4f1;
+      --purple: #4a2f8f;
+      --purple-bg: #eee8fd;
       --amber: #8f5b0c;
       --amber-bg: #fff6e5;
       --red: #9e222d;
       --red-bg: #fdeeee;
+      --slate: #475569;
+      --slate-bg: #f1f5f9;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -46,7 +55,7 @@
     }
 
     header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      background: linear-gradient(135deg, #082344 0%, var(--navy) 55%, var(--blue) 100%);
       color: #ffffff;
       padding: 20px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -54,7 +63,7 @@
     }
 
     .brand {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -101,19 +110,34 @@
       line-height: 1;
     }
 
-    .logo-fallback-crest span { font-size: 26px; font-weight: 800; }
-    .logo-fallback-crest small { font-size: 8px; font-weight: 700; letter-spacing: 0.8px; color: var(--accent-red); margin-top: 2px; }
+    .logo-fallback-crest span {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
 
-    .brand-titles { min-width: 0; }
+    .logo-fallback-crest small {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--accent-red);
+      margin-top: 2px;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
     .brand-eyebrow {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
+      color: #cfe2f7;
       margin-bottom: 4px;
     }
+
     .brand-titles strong {
       display: block;
       font-size: 18px;
@@ -122,10 +146,11 @@
       line-height: 1.25;
       color: #ffffff;
     }
+
     .brand-titles small {
       display: block;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.85);
       margin-top: 4px;
       font-weight: 500;
     }
@@ -133,12 +158,26 @@
     .brand-logos-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       background: rgba(255, 255, 255, 0.96);
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
       flex-shrink: 0;
+    }
+
+    .brand-logos-right img {
+      height: 36px;
+      width: auto;
+      max-width: 135px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 26px;
+      background: #d6e0ea;
     }
 
     .gov-badge-fallback {
@@ -146,12 +185,31 @@
       flex-direction: column;
       text-align: right;
       color: var(--navy);
-      line-height: 1.25;
+      line-height: 1.2;
     }
-    .gov-badge-fallback b { font-size: 11px; font-weight: 800; letter-spacing: 0.4px; color: var(--navy); }
-    .gov-badge-fallback span { font-size: 9.5px; font-weight: 700; color: var(--accent-red); text-transform: uppercase; letter-spacing: 0.5px; }
 
-    main { max-width: 1040px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
+    .gov-badge-fallback b {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+    }
+
+    .gov-badge-fallback span {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
 
     .tabs {
       display: flex;
@@ -175,8 +233,98 @@
       border-radius: 8px;
       transition: all 0.18s ease;
     }
-    .tabs button:hover:not(.active) { background: rgba(255, 255, 255, 0.6); }
-    .tabs button.active { background: var(--navy); color: #ffffff; box-shadow: 0 2px 8px rgba(11, 46, 89, 0.25); }
+
+    .tabs button:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .tabs button.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(11, 46, 89, 0.25);
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .subtabs button {
+      margin: 0;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      background: #eef2f6;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
+    .subtabs button.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .pbar {
+      width: 100%;
+      max-width: 110px;
+      height: 7px;
+      background: #e1e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .pbar > span {
+      display: block;
+      height: 100%;
+      background: var(--green);
+    }
+
+    .btn-mini {
+      margin: 0;
+      padding: 6px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #3d247a;
+    }
+
+    .btn-danger {
+      background: var(--red);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #7d1922;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-teal { background: var(--teal-bg); color: var(--teal); }
+    .b-purple { background: var(--purple-bg); color: var(--purple); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-slate { background: var(--slate-bg); color: var(--slate); }
 
     .panel {
       background: var(--card);
@@ -186,68 +334,349 @@
       box-shadow: 0 6px 22px rgba(11, 46, 89, 0.06);
       margin-bottom: 18px;
     }
-    main > .panel { border-top: 4px solid var(--navy); }
 
-    h1 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 0 0 6px; letter-spacing: -0.3px; }
-    h2 { font-size: 17px; font-weight: 700; color: var(--navy); margin: 0 0 12px; }
-    h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0 0 8px; }
-    .intro, .muted { color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 0; }
-
-    label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.3px; }
-    input, select, textarea {
-      width: 100%; border: 1px solid #c3d1df; border-radius: 8px; padding: 11px 13px;
-      font-size: 14.5px; font-family: inherit; background: #ffffff; color: var(--ink);
+    main > .panel {
+      border-top: 4px solid var(--navy);
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(20, 72, 138, 0.14); }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px;
+      letter-spacing: -0.3px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .intro, .muted {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #c3d1df;
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 14.5px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(20, 72, 138, 0.14);
+    }
 
     button {
-      border: 0; border-radius: 8px; background: var(--navy); color: #ffffff;
-      padding: 12px 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;
-      font-family: inherit; cursor: pointer; margin-top: 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
-    button:hover:not(:disabled) { background: var(--blue); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .primary { width: 100%; }
 
-    .notice { padding: 12px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 500; margin-top: 14px; display: none; border-left: 4px solid transparent; }
-    .error { background: var(--red-bg); color: var(--red); border-left-color: var(--red); }
-    .info { background: var(--blue-soft); color: var(--navy); border-left-color: var(--blue); }
-    .success { background: var(--green-bg); color: var(--green); border-left-color: var(--green); }
-    .hidden { display: none !important; }
+    button:hover:not(:disabled) {
+      background: var(--blue);
+    }
 
-    .student { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
-    .meta { color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px; }
-    .status { padding: 16px 18px; border-radius: 10px; background: var(--blue-soft); margin: 14px 0; border: 1px solid rgba(11, 46, 89, 0.1); }
-    .status b { font-size: 20px; font-weight: 800; }
-    .status small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px; opacity: 0.85; }
-    .aprovado, .aprovado_conselho { background: var(--green-bg); color: var(--green); border-color: rgba(20, 108, 67, 0.25); }
-    .prova_final, .aprovado_com_pendencia, .em_apuracao { background: var(--amber-bg); color: var(--amber); border-color: rgba(143, 91, 12, 0.25); }
-    .retido { background: var(--red-bg); color: var(--red); border-color: rgba(158, 34, 45, 0.25); }
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
-    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); }
-    th { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--navy); background: #f4f7fa; border-top: 1px solid var(--line); }
-    tbody tr:hover { background: #f9fbfd; }
-    td input { min-width: 90px; padding: 8px 10px; }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .actions button { width: auto; }
-    .save-one { margin: 0; padding: 8px 12px; font-size: 11.5px; white-space: nowrap; }
-    .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .primary {
+      width: 100%;
+    }
 
-    footer.site-footer { background: #ffffff; border-top: 1px solid var(--line); padding: 18px 16px; margin-top: 28px; color: var(--muted); font-size: 12px; }
-    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .footer-inner strong { color: var(--navy); font-size: 12.5px; }
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-top: 14px;
+      display: none;
+      border-left: 4px solid transparent;
+    }
+
+    .error {
+      background: var(--red-bg);
+      color: var(--red);
+      border-left-color: var(--red);
+    }
+
+    .info {
+      background: var(--blue-soft);
+      color: var(--navy);
+      border-left-color: var(--blue);
+    }
+
+    .success {
+      background: var(--green-bg);
+      color: var(--green);
+      border-left-color: var(--green);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .student {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .status {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      margin: 14px 0;
+      border: 1px solid rgba(11, 46, 89, 0.1);
+    }
+
+    .status b {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .status small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .aprovado, .aprovado_conselho {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: rgba(20, 108, 67, 0.25);
+    }
+
+    .prova_final, .aprovado_com_pendencia, .em_apuracao {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: rgba(143, 91, 12, 0.25);
+    }
+
+    .retido {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: rgba(158, 34, 45, 0.25);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+      background: #f4f7fa;
+      border-top: 1px solid var(--line);
+    }
+
+    tbody tr:hover {
+      background: #f9fbfd;
+    }
+
+    td.num, th.num {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    td input {
+      min-width: 90px;
+      padding: 8px 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions button {
+      width: auto;
+    }
+
+    .save-one {
+      margin: 0;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .detail-list {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .detail-list div + div {
+      margin-top: 3px;
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 18px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 35, 68, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 500px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(8, 35, 68, 0.3);
+      border-top: 4px solid var(--purple);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    footer.site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      padding: 18px 16px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner strong {
+      color: var(--navy);
+      font-size: 12.5px;
+    }
 
     @media (max-width: 720px) {
-      .brand { flex-direction: column; align-items: flex-start; }
-      .brand-logos-right { width: 100%; justify-content: flex-start; }
-      .panel { padding: 18px; }
+      .brand {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .brand-logos-right {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .panel {
+        padding: 18px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      table {
+        font-size: 12px;
+      }
+      th, td {
+        padding: 8px 6px;
+      }
     }
+
     @media print {
-      .top-bar, .tabs, button, .foot, footer.site-footer { display: none !important; }
-      header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .panel { box-shadow: none; border: 1px solid #ccc; }
+      .top-bar, .tabs, .subtabs, .no-print, .modal-backdrop, button, .foot, footer.site-footer {
+        display: none !important;
+      }
+      header {
+        background: #0b2e59 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .panel {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
     }
   </style>
 </head>
@@ -257,156 +686,449 @@
     <div class="brand">
       <div class="brand-left">
         <div class="logo-school-box">
-          <img id="headerLogoImg" src="" alt="Brasão da Escola" style="display:none;"
-               onerror="this.style.display='none'; document.getElementById('headerLogoFallback').style.display='flex';">
-          <div id="headerLogoFallback" class="logo-fallback-crest">
-            <span id="headerLogoInitial">E</span>
-            <small>PORTAL</small>
+          <img src="logo-escola.png" alt="Logo CEM Dep. José Ribamar Elouf"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="logo-fallback-crest" style="display:none;">
+            <span>E</span>
+            <small>ELOUF</small>
           </div>
         </div>
         <div class="brand-titles">
-          <span class="brand-eyebrow">Sistema de Acompanhamento e Resultados Escolares</span>
-          <strong id="headerSchoolName">PORTAL ESCOLAR</strong>
-          <small id="headerSchoolSubtitle">Carregando identificação da unidade escolar...</small>
+          <span class="brand-eyebrow">Governo do Estado do Maranhão · Secretaria de Estado da Educação</span>
+          <strong>CENTRO EDUCA MAIS DEPUTADO JOSÉ RIBAMAR ELOUF</strong>
+          <small>Portal de Resultados Escolares · Ensino Médio Integral · Ano Letivo 2026</small>
         </div>
       </div>
 
       <div class="brand-logos-right">
-        <div class="gov-badge-fallback">
-          <b>GESTÃO ESCOLAR DIGITAL</b>
-          <span>Consulta & Lançamento de Resultados</span>
+        <img src="logo-educamais.png" alt="Centros Educa Mais"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='none';">
+        <div class="logo-divider"></div>
+        <img src="logo-seduc.png" alt="SEDUC-MA / Governo do Maranhão"
+             onerror="this.style.display='none'; document.getElementById('govFallbackBadge').style.display='flex';">
+        <div id="govFallbackBadge" class="gov-badge-fallback" style="display:none;">
+          <b>SEDUC-MA · URE TIMON</b>
+          <span>Escola da Escolha · Tempo Integral</span>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div id="globalSchoolError" class="panel hidden">
-      <h1>Unidade escolar não identificada</h1>
-      <p class="intro" id="globalSchoolErrorMsg">Utilize o link completo fornecido pela gestão da sua escola (contendo o parâmetro <code>?escola=identificador</code>).</p>
+    <div class="tabs">
+      <button id="tabAluno" class="active" onclick="trocar('aluno')">Consulta do estudante</button>
+      <button id="tabProfessor" onclick="trocar('professor')">Área do professor</button>
+      <button id="tabGestao" class="hidden" onclick="trocar('gestao')">Painel de gestão</button>
     </div>
 
-    <div id="portalApp">
-      <div class="tabs">
-        <button id="tabAluno" class="active" onclick="trocar('aluno')">Consulta do estudante</button>
-        <button id="tabProfessor" onclick="trocar('professor')">Área do professor</button>
-        <button id="tabGestao" class="hidden" onclick="trocar('gestao')">Painel de gestão</button>
+    <section id="areaAluno" class="panel">
+      <h1>Resultado escolar</h1>
+      <p class="intro">Informe o código SIAEP e a data de nascimento do estudante para consultar o resultado individual.</p>
+      <form onsubmit="consultar(event)">
+        <label for="siaep">Código do estudante no SIAEP</label>
+        <input id="siaep" required maxlength="40" autocomplete="off" placeholder="Digite o código SIAEP">
+        <label for="nascimento">Data de nascimento</label>
+        <input id="nascimento" required type="date">
+        <button class="primary" id="btnConsulta">CONSULTAR RESULTADO</button>
+      </form>
+      <div id="msgAluno" class="notice"></div>
+      <div id="resultado" class="hidden">
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <div class="student">
+          <span class="meta">ESTUDANTE</span>
+          <h2 id="nome" style="margin:4px 0 6px"></h2>
+          <div class="meta" id="turma"></div>
+          <div class="meta" id="ano"></div>
+        </div>
+        <div id="faixa" class="status">
+          <small>SITUAÇÃO ESCOLAR</small><br>
+          <b id="situacao"></b>
+        </div>
+        <h2>Resultado por componente curricular</h2>
+        <div id="componentes"></div>
+        <p id="orientacao" class="intro" style="margin-top:14px"></p>
+        <div class="actions">
+          <button class="primary" onclick="novaConsulta()">NOVA CONSULTA</button>
+          <button type="button" style="background:#586b7e" onclick="window.print()">IMPRIMIR COMPROVANTE</button>
+        </div>
+      </div>
+      <p class="foot">As informações são individuais. Em caso de dúvidas, procure a secretaria escolar.</p>
+    </section>
+
+    <section id="areaProfessor" class="panel hidden">
+      <h1>Área do professor</h1>
+      <p class="intro">Acesse com o e-mail institucional e a senha cadastrada pela gestão. Você verá somente as turmas e componentes atribuídos a você.</p>
+
+      <div id="profLoginWrap">
+        <form onsubmit="fazerLoginProfessor(event)">
+          <label for="loginEmail">E-mail institucional</label>
+          <input id="loginEmail" type="email" required placeholder="seu.email@escola...">
+          <label for="loginSenha">Senha / PIN</label>
+          <input id="loginSenha" type="password" required placeholder="Digite sua senha">
+          <button class="primary" id="btnLoginProf" type="submit">ENTRAR</button>
+        </form>
       </div>
 
-      <section id="areaAluno" class="panel">
-        <h1>Resultado escolar</h1>
-        <p class="intro">Informe o código SIAEP e a data de nascimento do estudante para consultar o resultado individual.</p>
-        <form onsubmit="consultar(event)">
-          <label for="siaep">Código do estudante no SIAEP</label>
-          <input id="siaep" required maxlength="40" autocomplete="off" placeholder="Digite o código SIAEP">
-          <label for="nascimento">Data de nascimento</label>
-          <input id="nascimento" required type="date">
-          <button class="primary" id="btnConsulta">CONSULTAR RESULTADO</button>
-        </form>
-        <div id="msgAluno" class="notice"></div>
-        <div id="resultado" class="hidden">
-          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-          <div class="student">
-            <span class="meta">ESTUDANTE</span>
-            <h2 id="nome" style="margin:4px 0 6px"></h2>
-            <div class="meta" id="turma"></div>
-            <div class="meta" id="ano"></div>
-          </div>
-          <div id="faixa" class="status">
-            <small>SITUAÇÃO ESCOLAR</small><br>
-            <b id="situacao"></b>
-          </div>
-          <h2>Componentes que exigem atenção</h2>
-          <div id="componentes"></div>
-          <p id="orientacao" class="intro"></p>
-          <div class="actions">
-            <button class="primary" onclick="novaConsulta()">NOVA CONSULTA</button>
-            <button type="button" style="background:#586b7e" onclick="window.print()">IMPRIMIR COMPROVANTE</button>
-          </div>
+      <div id="profStatus" class="notice info"></div>
+
+      <div id="profConteudo" class="hidden">
+        <div class="actions" style="justify-content:space-between;align-items:center;background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid var(--line)">
+          <p style="margin:0"><strong id="profNome" style="color:var(--navy)"></strong><br><span class="meta" id="profEmail"></span></p>
+          <button type="button" style="background:#586b7e;margin:0;padding:9px 14px" onclick="sairProfessor()">SAIR</button>
         </div>
-        <p class="foot">As informações são individuais. Em caso de dúvidas, procure a secretaria escolar.</p>
-      </section>
-
-      <section id="areaProfessor" class="panel hidden">
-        <h1>Área do professor</h1>
-        <p class="intro">Acesse com o e-mail institucional e a senha cadastrada pela gestão. Você verá somente as turmas e componentes atribuídos a você.</p>
-
-        <div id="profLoginWrap">
-          <form onsubmit="fazerLoginProfessor(event)">
-            <label for="loginEmail">E-mail institucional</label>
-            <input id="loginEmail" type="email" required placeholder="seu.email@escola...">
-            <label for="loginSenha">Senha / PIN</label>
-            <input id="loginSenha" type="password" required placeholder="Digite sua senha">
-            <button class="primary" id="btnLoginProf" type="submit">ENTRAR</button>
-          </form>
-        </div>
-
-        <div id="profStatus" class="notice info"></div>
-
-        <div id="profConteudo" class="hidden">
-          <div class="actions" style="justify-content:space-between;align-items:center;background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid var(--line)">
-            <p style="margin:0"><strong id="profNome" style="color:var(--navy)"></strong><br><span class="meta" id="profEmail"></span></p>
-            <button type="button" style="background:#586b7e;margin:0;padding:9px 14px" onclick="sairProfessor()">SAIR</button>
+        <label for="atribuicao">Turma e componente curricular</label>
+        <select id="atribuicao"><option value="">Selecione sua atribuição</option></select>
+        <div class="actions"><button onclick="carregarAlunos()">CARREGAR ESTUDANTES</button></div>
+        <div id="gradeWrap" class="hidden">
+          <p class="muted" style="margin-top:14px">Preencha a média anual e, quando aplicável, a nota da prova final. Notas de 0 a 10. Deixe em branco o campo ainda não lançado.</p>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Estudante</th><th>Média anual</th><th>Prova final</th><th>Ação</th></tr></thead>
+              <tbody id="linhas"></tbody>
+            </table>
           </div>
-          <label for="atribuicao">Turma e componente curricular</label>
-          <select id="atribuicao"><option value="">Selecione sua atribuição</option></select>
-          <div class="actions"><button onclick="carregarAlunos()">CARREGAR ESTUDANTES</button></div>
-          <div id="gradeWrap" class="hidden">
-            <p class="muted" style="margin-top:14px">Preencha a média anual e, quando aplicável, a nota da prova final. Notas de 0 a 10. Deixe em branco o campo ainda não lançado.</p>
-            <div style="overflow-x:auto">
-              <table>
-                <thead><tr><th>Estudante</th><th>Média anual</th><th>Prova final</th><th>Ação</th></tr></thead>
-                <tbody id="linhas"></tbody>
-              </table>
-            </div>
-            <div class="actions"><button class="primary" id="btnSalvarLote" onclick="salvar()">SALVAR LANÇAMENTOS EM LOTE</button></div>
-          </div>
+          <div class="actions"><button class="primary" id="btnSalvarLote" onclick="salvar()">SALVAR LANÇAMENTOS EM LOTE</button></div>
         </div>
-        <div id="msgProfessor" class="notice"></div>
-        <p class="foot">Os lançamentos ficam registrados com identificação do professor, data e horário.</p>
-      </section>
+      </div>
+      <div id="msgProfessor" class="notice"></div>
+      <p class="foot">Os lançamentos ficam registrados com identificação do professor, data e horário.</p>
+    </section>
 
-      <section id="areaGestao" class="panel hidden">
-        <div class="actions" style="justify-content:space-between;align-items:center">
-          <div>
-            <h1>Painel de gestão</h1>
-            <p class="intro" id="gestaoSubtitulo">Acompanhamento dos resultados escolares.</p>
-          </div>
-          <button onclick="carregarPainelGestao()">ATUALIZAR PAINEL</button>
+    <section id="areaGestao" class="panel hidden">
+      <div class="actions" style="justify-content:space-between;align-items:center">
+        <div>
+          <h1>Painel de gestão</h1>
+          <p class="intro" id="gestaoSubtitulo" style="margin-bottom:0">Acompanhamento dos resultados escolares.</p>
         </div>
-        <div id="gestaoMsg" class="notice"></div>
+        <button class="no-print" style="margin-top:0" onclick="carregarPainelGestao()">ATUALIZAR PAINEL</button>
+      </div>
+      <div id="gestaoMsg" class="notice no-print"></div>
 
-        <div class="actions" style="gap:12px;flex-wrap:wrap;margin:14px 0">
-          <div class="status"><small>ESTUDANTES ATIVOS</small><b id="kEstudantes">—</b></div>
-          <div class="status"><small>TURMAS</small><b id="kTurmas">—</b></div>
-          <div class="status"><small>PROFESSORES ATIVOS</small><b id="kProfessores">—</b></div>
-          <div class="status"><small>ATRIBUIÇÕES</small><b id="kAtribuicoes">—</b></div>
-          <div class="status"><small>REGISTROS DE RESULTADOS</small><b id="kRegistros">—</b></div>
+      <div class="subtabs">
+        <button type="button" id="subBtnVisao" class="active" onclick="trocarSubGestao('Visao')">Visão geral</button>
+        <button type="button" id="subBtnTurmas" onclick="trocarSubGestao('Turmas')">Por turma</button>
+        <button type="button" id="subBtnProfs" onclick="trocarSubGestao('Profs')">Por professor</button>
+        <button type="button" id="subBtnProvaFinal" onclick="trocarSubGestao('ProvaFinal')">Prova final</button>
+        <button type="button" id="subBtnConselho" onclick="trocarSubGestao('Conselho')">Conselho final</button>
+        <button type="button" id="subBtnCadastros" onclick="trocarSubGestao('Cadastros')">Cadastros e atribuições</button>
+        <button type="button" id="subBtnAuditoria" onclick="trocarSubGestao('Auditoria')">Auditoria</button>
+      </div>
+
+      <!-- SUB-ABA 1: VISÃO GERAL -->
+      <div id="gestaoSecVisao" class="gestao-subsec">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px">
+          <div class="status" style="margin:0"><small>ESTUDANTES ATIVOS</small><b id="kEstudantes">—</b></div>
+          <div class="status" style="margin:0"><small>TURMAS</small><b id="kTurmas">—</b></div>
+          <div class="status" style="margin:0"><small>PROFESSORES ATIVOS</small><b id="kProfessores">—</b></div>
+          <div class="status" style="margin:0"><small>ATRIBUIÇÕES</small><b id="kAtribuicoes">—</b></div>
+          <div class="status" style="margin:0"><small>REGISTROS DE RESULTADOS</small><b id="kRegistros">—</b></div>
         </div>
 
         <div class="panel" style="box-shadow:none">
           <h2>Publicação das consultas</h2>
           <p class="intro" id="statusPublicacao">Verificando...</p>
           <div class="actions">
-            <button onclick="mudarPublicacao('SIM')">LIBERAR CONSULTAS</button>
-            <button onclick="mudarPublicacao('NAO')" style="background:#9e222d">BLOQUEAR CONSULTAS</button>
+            <button style="margin-top:0" onclick="mudarPublicacao('SIM')">LIBERAR CONSULTAS</button>
+            <button style="margin-top:0;background:#9e222d" onclick="mudarPublicacao('NAO')">BLOQUEAR CONSULTAS</button>
           </div>
         </div>
 
-        <details class="panel" style="box-shadow:none">
-          <summary style="cursor:pointer;font-weight:bold;color:var(--navy);font-size:17px">Configuração inicial e manutenção da planilha</summary>
-          <p class="intro" style="margin-top:8px">Execute estas ações ao implantar a escola ou após alterar a matriz curricular na planilha.</p>
-          <div class="actions">
-            <button type="button" onclick="executarManutencao('prepararEstruturaEscolaWeb', 'Preparar todas as abas padrão na planilha desta escola?')">1. PREPARAR ABAS DA PLANILHA</button>
-            <button type="button" style="background:#586b7e" onclick="executarManutencao('sincronizarResultadosMatrizWeb', 'Gerar linhas de resultados para todos os estudantes ativos conforme a matriz?')">2. SINCRONIZAR RESULTADOS PELA MATRIZ</button>
-            <button type="button" style="background:#586b7e" onclick="executarManutencao('atualizarClassificacaoComponentesNaoAvaliativosWeb', 'Classificar componentes não avaliativos na matriz?')">3. CLASSIFICAR NÃO AVALIATIVOS</button>
+        <div class="panel" style="box-shadow:none">
+          <h2>Situação geral dos estudantes</h2>
+          <div id="situacoesGestao" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"></div>
+        </div>
+
+        <div class="panel" style="box-shadow:none">
+          <h2>Estudantes por turma</h2>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Turma</th><th>Estudantes ativos</th></tr></thead>
+              <tbody id="tabelaTurmas"></tbody>
+            </table>
           </div>
-          <div id="manutencaoMsg" class="notice"></div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA 2: POR TURMA E COMPONENTE -->
+      <div id="gestaoSecTurmas" class="gestao-subsec hidden">
+        <div id="resumoLancamentos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px"></div>
+
+        <div class="panel" style="box-shadow:none">
+          <h2>Conclusão dos lançamentos por turma</h2>
+          <p class="intro">Clique em <strong>Ver componentes</strong> na linha de uma turma para detalhar suas disciplinas abaixo.</p>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Turma</th><th>Componentes</th><th>Alunos</th><th>Lançadas</th><th>Pendentes</th><th>Conclusão</th><th>Ação</th></tr></thead>
+              <tbody id="tabelaProgressoTurmas"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="boxComponentesTurma" class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:end;margin-bottom:10px">
+            <div>
+              <h2 style="margin-bottom:4px">Componentes da turma selecionada</h2>
+              <p class="intro" style="margin:0">Componentes não avaliativos não entram neste cálculo.</p>
+            </div>
+            <div class="actions" style="align-items:center;gap:12px">
+              <div style="min-width:210px">
+                <label for="filtroTurmaProgresso" style="margin:0 0 4px">Turma</label>
+                <select id="filtroTurmaProgresso" onchange="renderizarProgressoComponentes()"></select>
+              </div>
+              <label style="display:flex;align-items:center;gap:6px;margin:16px 0 0;text-transform:none;font-weight:600;cursor:pointer">
+                <input type="checkbox" id="filtroPendentesProgresso" style="width:auto" onchange="renderizarProgressoComponentes()">
+                Somente com pendências
+              </label>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Alunos</th><th>Médias</th><th>Provas finais</th><th>Pendentes</th><th>Conclusão</th></tr></thead>
+              <tbody id="tabelaProgresso"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA 3: POR PROFESSOR E COBRANÇAS -->
+      <div id="gestaoSecProfs" class="gestao-subsec hidden">
+        <div id="resumoAtencaoProfessores" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px"></div>
+
+        <div class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:center">
+            <div>
+              <h2>Acompanhamento por professor</h2>
+              <p class="intro" style="margin-bottom:0">Exibe somente docentes com turmas e componentes atribuídos.</p>
+            </div>
+            <div class="actions">
+              <button type="button" style="margin-top:0" onclick="exportarResumoProfessores()">EXPORTAR RESUMO (CSV)</button>
+              <button type="button" style="margin-top:0;background:#586b7e" onclick="exportarDetalhamentoProfessores()">EXPORTAR DETALHES (CSV)</button>
+            </div>
+          </div>
+
+          <div class="actions" style="align-items:end;margin:12px 0">
+            <div style="flex:2;min-width:220px">
+              <label for="filtroBuscaProf" style="margin-top:0">Filtrar professor por nome ou turma</label>
+              <input id="filtroBuscaProf" placeholder="Digite o nome do professor ou turma..." oninput="filtrarTabelaProfessores()">
+            </div>
+            <div style="flex:1;min-width:170px">
+              <label for="filtroStatusProf" style="margin-top:0">Situação</label>
+              <select id="filtroStatusProf" onchange="filtrarTabelaProfessores()">
+                <option value="TODOS">Todos os professores</option>
+                <option value="PENDENTES">Abaixo de 80% (Atenção)</option>
+                <option value="ZERO">Sem nenhum lançamento (0%)</option>
+                <option value="EM_DIA">Em dia (80% ou mais)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Professor</th><th>Turmas</th><th>Comp.</th><th>Médias</th><th>Pendentes</th><th>Conclusão</th><th>Ação</th></tr></thead>
+              <tbody id="tabelaProfessores"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <details id="detalheProfWrap" class="panel" style="box-shadow:none">
+          <summary style="cursor:pointer;font-weight:bold;color:var(--navy);font-size:16px">Detalhamento por professor, turma e componente</summary>
+          <div class="actions" style="align-items:end;margin:12px 0">
+            <div style="min-width:260px">
+              <label for="filtroProfDetalhe" style="margin-top:0">Filtrar professor específico</label>
+              <select id="filtroProfDetalhe" onchange="renderizarDetalheProfessor()"><option value="">Todos os professores</option></select>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Professor</th><th>Turma</th><th>Componente</th><th>Alunos</th><th>Médias</th><th>Pendentes</th><th>Provas finais</th><th>Conclusão</th></tr></thead>
+              <tbody id="tabelaDetalheProfessores"></tbody>
+            </table>
+          </div>
         </details>
 
-        <details class="panel" style="box-shadow:none" id="painelGerenciarEstudantes">
+        <details class="panel" style="box-shadow:none">
+          <summary style="cursor:pointer;font-weight:bold;color:var(--navy);font-size:16px">Componentes sem nenhum lançamento de média</summary>
+          <div style="overflow-x:auto;margin-top:10px">
+            <table>
+              <thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Estudantes</th><th>Médias pendentes</th></tr></thead>
+              <tbody id="tabelaSemLancamento"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="panel" style="box-shadow:none">
+          <summary style="cursor:pointer;font-weight:bold;color:var(--navy);font-size:16px">Registro de cobrança e acompanhamento de pendências</summary>
+          <p class="intro" style="margin-top:8px">Registre data da cobrança, prazo, justificativa e situação de cada atribuição pendente.</p>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Professor</th><th>Turma / componente</th><th>Sem média</th><th>Data cobrança</th><th>Prazo</th><th>Situação</th><th>Justificativa</th><th>Ação</th></tr></thead>
+              <tbody id="tabelaRegistrosAcompanhamento"></tbody>
+            </table>
+          </div>
+          <p id="msgRegistrosAcompanhamento" class="notice"></p>
+        </details>
+      </div>
+
+      <!-- SUB-ABA 4: ESTUDANTES EM PROVA FINAL -->
+      <div id="gestaoSecProvaFinal" class="gestao-subsec hidden">
+        <div id="resumoProvaFinal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:16px"></div>
+
+        <div class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:center">
+            <div>
+              <h2>Estudantes em prova final por série e componente</h2>
+              <p class="intro" style="margin-bottom:0">Considera estudantes ativos com média anual inferior a 6,0 nos componentes avaliativos.</p>
+            </div>
+            <div class="actions no-print">
+              <button type="button" style="margin-top:0" onclick="exportarProvaFinalCSV()">EXPORTAR CSV (EXCEL)</button>
+              <button type="button" style="margin-top:0;background:#586b7e" onclick="window.print()">IMPRIMIR LISTAGEM</button>
+            </div>
+          </div>
+
+          <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 18px">
+            <div>
+              <label for="filtroPfSerie" style="margin-top:0">Série</label>
+              <select id="filtroPfSerie" onchange="atualizarOpcoesProvaFinal(); renderizarListaProvaFinal()">
+                <option value="">Todas as séries</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroPfComponente" style="margin-top:0">Componente curricular</label>
+              <select id="filtroPfComponente" onchange="renderizarListaProvaFinal()">
+                <option value="">Todos os componentes</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroPfTurma" style="margin-top:0">Turma</label>
+              <select id="filtroPfTurma" onchange="renderizarListaProvaFinal()">
+                <option value="">Todas as turmas</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroPfStatus" style="margin-top:0">Situação da prova final</label>
+              <select id="filtroPfStatus" onchange="renderizarListaProvaFinal()">
+                <option value="TODOS">Todos que ficaram de PF</option>
+                <option value="AGUARDANDO">Somente aguardando nota da PF</option>
+                <option value="LANCADOS">Já com nota de PF lançada</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="listaProvaFinalAgrupada"></div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA 5: CONSELHO FINAL -->
+      <div id="gestaoSecConselho" class="gestao-subsec hidden">
+        <div id="resumoConselhoFinal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
+
+        <div class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:center">
+            <div>
+              <h2>Conselho final — resultado por turma</h2>
+              <p class="intro" style="margin-bottom:0"><strong>Total aprovados</strong> soma aprovados diretos, aprovados na PF, aprovados pelo Conselho e aprovados com pendência (até 4 componentes).</p>
+            </div>
+            <div class="actions no-print">
+              <button type="button" style="margin-top:0" onclick="exportarResumoConselhoCSV()">EXPORTAR RESUMO (CSV)</button>
+              <button type="button" style="margin-top:0;background:#586b7e" onclick="window.print()">IMPRIMIR RESULTADO</button>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;margin-top:8px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Turma</th>
+                  <th class="num">Alunos</th>
+                  <th class="num">Direto</th>
+                  <th class="num">Na PF</th>
+                  <th class="num">Conselho</th>
+                  <th class="num">C/ pend.</th>
+                  <th class="num">Total aprov.</th>
+                  <th class="num">Aguard. PF</th>
+                  <th class="num">Retidos</th>
+                  <th class="num">Apuração</th>
+                  <th class="num">% Aprov.</th>
+                  <th class="no-print">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaResumoConselhoTurma"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="boxEstudantesConselho" class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:center">
+            <div>
+              <h2>Estudantes e deliberação do Conselho de Classe</h2>
+              <p class="intro" style="margin-bottom:0">Registre ou reverta aprovações deliberadas em Conselho de Classe. O status oficial e o histórico ficam gravados automaticamente.</p>
+            </div>
+            <button type="button" class="no-print" style="margin-top:0;background:#586b7e" onclick="exportarEstudantesConselhoCSV()">EXPORTAR LISTA (CSV)</button>
+          </div>
+
+          <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
+            <div>
+              <label for="filtroCfTurma" style="margin-top:0">Turma</label>
+              <select id="filtroCfTurma" onchange="renderizarEstudantesConselho()"></select>
+            </div>
+            <div>
+              <label for="filtroCfSituacao" style="margin-top:0">Situação</label>
+              <select id="filtroCfSituacao" onchange="renderizarEstudantesConselho()">
+                <option value="TODOS">Todas as situações</option>
+                <option value="APROVADO_DIRETO">Aprovados diretos</option>
+                <option value="APROVADO_PF">Aprovados na prova final</option>
+                <option value="APROVADO_CONSELHO">Aprovados pelo Conselho</option>
+                <option value="APROVADO_COM_PENDENCIA">Aprovados com pendência</option>
+                <option value="RETIDO">Retidos</option>
+                <option value="AGUARDANDO_PF">Aguardando prova final</option>
+                <option value="EM_APURACAO">Em apuração</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroCfBusca" style="margin-top:0">Buscar estudante</label>
+              <input id="filtroCfBusca" placeholder="Digite o nome..." oninput="renderizarEstudantesConselho()">
+            </div>
+          </div>
+
+          <div id="msgConselhoFinal" class="notice no-print"></div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Estudante</th>
+                  <th>Turma</th>
+                  <th>Situação</th>
+                  <th>Detalhamento (componentes / ata)</th>
+                  <th class="no-print">Conselho de Classe</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaConselhoEstudantes"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA 6: CADASTROS E ATRIBUIÇÕES -->
+      <div id="gestaoSecCadastros" class="gestao-subsec hidden">
+        <div class="panel" style="box-shadow:none">
+          <h2>Gerenciar atribuições docentes</h2>
+          <p class="intro">Selecione o professor, a turma e o componente curricular. Se já houver outro professor ativo na mesma combinação, o vínculo anterior será substituído.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+            <div><label for="atrProfessorGestao">Professor</label><select id="atrProfessorGestao"><option value="">Selecione o professor</option></select></div>
+            <div><label for="atrTurmaGestao">Turma</label><select id="atrTurmaGestao" onchange="atualizarComponentesGestao()"><option value="">Selecione a turma</option></select></div>
+            <div><label for="atrComponenteGestao">Componente curricular</label><select id="atrComponenteGestao"><option value="">Selecione o componente</option></select></div>
+          </div>
+          <div class="actions">
+            <button onclick="salvarAtribuicaoPeloPainel()">SALVAR ATRIBUIÇÃO</button>
+            <button type="button" style="background:#586b7e" onclick="carregarDadosAtribuicoes()">ATUALIZAR LISTAS</button>
+          </div>
+          <div id="atribuicaoGestaoMsg" class="notice"></div>
+        </div>
+
+        <details class="panel" style="box-shadow:none" id="painelGerenciarEstudantes" open>
           <summary style="cursor:pointer;font-weight:bold;color:var(--navy);font-size:17px">Gestão de estudantes — cadastrar, consultar, editar e inativar</summary>
-          <p class="intro" style="margin-top:8px">Gerencie os seis campos da base cadastral sem editar diretamente a planilha. As notas e os resultados acadêmicos são preservados.</p>
+          <p class="intro" style="margin-top:8px">Gerencie a base cadastral sem editar diretamente a planilha. As notas e resultados são preservados.</p>
           <div class="actions" style="align-items:end;gap:10px">
             <div style="flex:2;min-width:220px"><label for="filtroEstudantesGestao">Pesquisar por nome, código SIAEP ou turma</label><input id="filtroEstudantesGestao" placeholder="Digite para pesquisar"></div>
             <div style="flex:1;min-width:150px"><label for="situacaoEstudantesGestao">Exibir</label><select id="situacaoEstudantesGestao"><option value="ATIVOS">Ativos</option><option value="INATIVOS">Inativos</option><option value="TODOS">Todos</option></select></div>
@@ -415,7 +1137,6 @@
           </div>
           <div id="formEstudanteGestao" class="hidden" style="border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:14px;background:#f8fafc">
             <h3 id="tituloFormEstudante">Cadastrar estudante</h3>
-            <p class="intro">O código SIAEP identifica o estudante. Para editar, selecione um registro na tabela.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">
               <div><label for="cadCodigo">Código SIAEP</label><input id="cadCodigo" maxlength="60" autocomplete="off"></div>
               <div><label for="cadNome">Nome completo</label><input id="cadNome" maxlength="180"></div>
@@ -438,221 +1159,105 @@
           <p id="msgListaEstudantes" class="notice"></p>
           <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px">
             <h3>Importação de estudantes por CSV</h3>
-            <p class="intro">Arquivo com cabeçalhos: CODIGO_SIAEP, NOME, TURMA, DATA_NASCIMENTO, DECISAO_CONSELHO. A importação valida todos os registros antes de gravar. Limite: 500 por operação.</p>
+            <p class="intro">Cabeçalhos obrigatórios: CODIGO_SIAEP, NOME, TURMA, DATA_NASCIMENTO, DECISAO_CONSELHO (máx. 500 por vez).</p>
             <input type="file" id="arquivoImportarEstudantes" accept=".csv,text/csv">
             <button type="button" onclick="validarImportacaoEstudantesUI()">VALIDAR E IMPORTAR CSV</button>
             <p id="msgImportarEstudantes" class="notice"></p>
           </div>
         </details>
+      </div>
 
-        <div class="panel" style="box-shadow:none">
-          <h2>Gerenciar atribuições docentes</h2>
-          <p class="intro">Selecione o professor, a turma e o componente curricular. A alteração será registrada na aba ATRIBUICOES.</p>
-          <label for="atrProfessorGestao">Professor</label><select id="atrProfessorGestao"><option value="">Selecione o professor</option></select>
-          <label for="atrTurmaGestao">Turma</label><select id="atrTurmaGestao" onchange="atualizarComponentesGestao()"><option value="">Selecione a turma</option></select>
-          <label for="atrComponenteGestao">Componente curricular</label><select id="atrComponenteGestao"><option value="">Selecione o componente</option></select>
-          <div class="actions">
-            <button onclick="salvarAtribuicaoPeloPainel()">SALVAR ATRIBUIÇÃO</button>
-            <button type="button" style="background:#586b7e" onclick="carregarDadosAtribuicoes()">ATUALIZAR LISTAS</button>
-          </div>
-          <div id="atribuicaoGestaoMsg" class="notice"></div>
-        </div>
-
-        <div class="panel" style="box-shadow:none">
-          <h2>Situação geral dos estudantes</h2>
-          <div id="situacoesGestao" class="actions"></div>
-        </div>
-
-        <div class="panel" style="box-shadow:none">
-          <h2>Estudantes por turma</h2>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Turma</th><th>Estudantes ativos</th></tr></thead>
-              <tbody id="tabelaTurmas"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel" style="box-shadow:none">
-          <h2>Acompanhamento dos lançamentos por componente</h2>
-          <p class="intro">O percentual considera as médias anuais preenchidas em relação aos estudantes ativos da turma.</p>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Alunos</th><th>Médias</th><th>Provas finais</th><th>Pendentes</th><th>Conclusão</th></tr></thead>
-              <tbody id="tabelaProgresso"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel" style="box-shadow:none">
-          <div class="actions" style="justify-content:space-between;align-items:center">
-            <div>
-              <h2>Acompanhamento dos lançamentos por professor</h2>
-              <p class="intro">O percentual considera somente as turmas e os componentes atribuídos a cada professor.</p>
-            </div>
-            <div class="actions">
-              <button type="button" onclick="exportarResumoProfessores()">EXPORTAR RESUMO (CSV)</button>
-              <button type="button" style="background:#586b7e" onclick="exportarDetalhamentoProfessores()">EXPORTAR DETALHAMENTO (CSV)</button>
-            </div>
-          </div>
-
-          <div style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#f8fafc">
-            <h3 style="margin:0 0 6px">Painel de atenção da gestão</h3>
-            <div id="resumoAtencaoProfessores" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0"></div>
-
-            <h3 style="margin:18px 0 8px">Professores que precisam de acompanhamento</h3>
-            <div style="overflow-x:auto">
-              <table>
-                <thead><tr><th>Prioridade</th><th>Professor</th><th>E-mail</th><th>Turmas</th><th>Médias lançadas</th><th>Pendentes</th><th>Conclusão</th></tr></thead>
-                <tbody id="tabelaAtencaoProfessores"></tbody>
-              </table>
-            </div>
-
-            <h3 style="margin:18px 0 8px">Componentes totalmente pendentes por professor</h3>
-            <div style="overflow-x:auto">
-              <table>
-                <thead><tr><th>Professor</th><th>Turma</th><th>Componente</th><th>Estudantes</th><th>Médias lançadas</th><th>Pendentes</th></tr></thead>
-                <tbody id="tabelaComponentesPendentesProfessor"></tbody>
-              </table>
-            </div>
-
-            <h3 style="margin:20px 0 8px">Registro de cobrança e acompanhamento</h3>
-            <div style="overflow-x:auto">
-              <table>
-                <thead><tr><th>Professor</th><th>Turma / componente</th><th>Alunos sem média</th><th>Data da cobrança</th><th>Prazo</th><th>Situação</th><th>Justificativa / observação</th><th>Ação</th></tr></thead>
-                <tbody id="tabelaRegistrosAcompanhamento"></tbody>
-              </table>
-            </div>
-            <p id="msgRegistrosAcompanhamento" class="notice"></p>
-          </div>
-
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Professor</th><th>Turmas</th><th>Componentes</th><th>Esperados</th><th>Médias lançadas</th><th>Pendentes</th><th>Provas finais</th><th>Sem lançamento</th><th>Conclusão</th></tr></thead>
-              <tbody id="tabelaProfessores"></tbody>
-            </table>
-          </div>
-
-          <div style="overflow-x:auto;margin-top:18px">
-            <h3>Detalhamento por professor, turma e componente</h3>
-            <table>
-              <thead><tr><th>Professor</th><th>E-mail</th><th>Turma</th><th>Componente</th><th>Estudantes</th><th>Médias lançadas</th><th>Pendentes</th><th>Provas finais</th><th>Conclusão</th></tr></thead>
-              <tbody id="tabelaDetalheProfessores"></tbody>
-            </table>
-          </div>
-
-          <div style="overflow-x:auto;margin-top:18px">
-            <h3>Componentes sem nenhum lançamento de média</h3>
-            <table>
-              <thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Estudantes</th><th>Médias pendentes</th></tr></thead>
-              <tbody id="tabelaSemLancamento"></tbody>
-            </table>
-          </div>
-        </div>
-
+      <!-- SUB-ABA 7: AUDITORIA -->
+      <div id="gestaoSecAuditoria" class="gestao-subsec hidden">
         <div class="panel" style="box-shadow:none">
           <h2>Últimas alterações de notas</h2>
           <div style="overflow-x:auto">
             <table>
-              <thead><tr><th>Data/hora</th><th>Professor</th><th>Estudante (código parcial)</th><th>Turma</th><th>Componente</th><th>Campo</th><th>Anterior</th><th>Novo</th></tr></thead>
+              <thead><tr><th>Data/hora</th><th>Professor</th><th>Estudante (parcial)</th><th>Turma</th><th>Componente</th><th>Campo</th><th>Anterior</th><th>Novo</th></tr></thead>
               <tbody id="tabelaAuditoria"></tbody>
             </table>
           </div>
         </div>
-        <p class="foot">Painel restrito à equipe gestora. Não exibe códigos SIAEP completos nem datas de nascimento.</p>
-      </section>
-    </div>
+      </div>
+
+      <p class="foot">Painel restrito à equipe gestora. Não exibe códigos SIAEP completos nem datas de nascimento.</p>
+    </section>
   </main>
+
+  <div id="modalConselho" class="modal-backdrop hidden no-print" onclick="if (event.target === this) fecharModalConselho()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mcTitulo">
+      <h3 id="mcTitulo">Registrar aprovação no Conselho de Classe</h3>
+      <div class="student" style="margin:12px 0;padding:12px 14px">
+        <strong id="mcNome" style="color:var(--navy);display:block;font-size:15px"></strong>
+        <span id="mcInfo" class="meta"></span>
+        <div id="mcPendencias" class="detail-list" style="margin-top:6px"></div>
+      </div>
+      <label for="mcObservacao" style="margin-top:8px">Observação / Referência da Ata (opcional)</label>
+      <textarea id="mcObservacao" rows="3" maxlength="500" placeholder="Ex.: Ata nº 04/2026 — Aprovado por deliberação do Conselho Final"></textarea>
+      <div id="mcMsg" class="notice"></div>
+      <div class="actions" style="justify-content:flex-end">
+        <button type="button" style="background:#586b7e" onclick="fecharModalConselho()">CANCELAR</button>
+        <button type="button" id="mcBtnConfirmar" class="btn-purple" onclick="confirmarDecisaoConselho()">CONFIRMAR</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong id="footerSchoolName">Portal Escolar</strong><br>
-        <span id="footerSchoolSubtitle">Sistema Oficial de Resultados Escolares</span>
+        <strong id="footerSchoolName">Centro Educa Mais Deputado José Ribamar Elouf</strong><br>
+        <span id="footerSchoolSubtitle">Unidade Regional de Educação de Timon (URE Timon) · Secretaria de Estado da Educação do Maranhão (SEDUC-MA)</span>
       </div>
-      <div>Ano Letivo 2026</div>
+      <div>Portal Oficial de Resultados Escolares · Ano Letivo 2026</div>
     </div>
   </footer>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwgehw9cAogr78MkxnXpMfFwSODNIbrZ5KAR46pMaXw9jDXGW94HgKVuY3eo39T7Nra/exec';
-const ESCOLA_SLUG = (new URLSearchParams(window.location.search).get('escola') || '').trim().toLowerCase();
-const TOKEN_KEY = 'portal_token_' + ESCOLA_SLUG;
+const API_URL = 'https://script.google.com/macros/s/AKfycby7VOcIHSNvqJn3xuc0I6mHrj5kj3hXp0w7_a3pgdPmsyLj9qV92odqHx4M_rdSAIGD/exec';
 
-function criarRunner(onSuccess, onFailure) {
-  return new Proxy({}, {
-    get(_, prop) {
-      if (prop === 'withSuccessHandler') return fn => criarRunner(fn, onFailure);
-      if (prop === 'withFailureHandler') return fn => criarRunner(onSuccess, fn);
-      return (...args) => {
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            escola: ESCOLA_SLUG,
-            acao: prop,
-            args,
-            token: sessionStorage.getItem(TOKEN_KEY) || ''
+if (typeof google === 'undefined' || !google.script || !google.script.run) {
+  function criarRunner(onSuccess, onFailure) {
+    return new Proxy({}, {
+      get(_, prop) {
+        if (prop === 'withSuccessHandler') return fn => criarRunner(fn, onFailure);
+        if (prop === 'withFailureHandler') return fn => criarRunner(onSuccess, fn);
+        return (...args) => {
+          fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              acao: prop,
+              args,
+              token: sessionStorage.getItem('elouf_token') || ''
+            })
           })
-        })
-        .then(r => r.json())
-        .then(d => {
-          if (d && d.sessaoExpirada) sairProfessor(true);
-          if (onSuccess) onSuccess(d);
-        })
-        .catch(err => {
-          if (onFailure) onFailure(err);
-        });
-      };
-    }
-  });
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.sessaoExpirada) sairProfessor(true);
+            if (onSuccess) onSuccess(d);
+          })
+          .catch(err => {
+            if (onFailure) onFailure(err);
+          });
+        };
+      }
+    });
+  }
+  window.google = { script: { run: criarRunner(null, null) } };
 }
-window.google = { script: { run: criarRunner(null, null) } };
 
 let contexto = null, alunos = [];
+let conselhoModalState = null;
 
-function normalizarUrlImagem(url) {
-  const s = String(url || '').trim();
-  const matchDrive = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
-  if (matchDrive && matchDrive[1]) {
-    return 'https://lh3.googleusercontent.com/d/' + matchDrive[1];
-  }
-  return s;
-}
-
-function carregarIdentidadeVisual() {
-  if (!ESCOLA_SLUG) {
-    document.getElementById('portalApp').classList.add('hidden');
-    document.getElementById('globalSchoolError').classList.remove('hidden');
-    document.getElementById('headerSchoolSubtitle').textContent = 'Endereço incompleto';
-    return;
-  }
-  google.script.run.withSuccessHandler(d => {
-    if (!d || !d.ok) {
-      document.getElementById('portalApp').classList.add('hidden');
-      document.getElementById('globalSchoolError').classList.remove('hidden');
-      document.getElementById('globalSchoolErrorMsg').textContent = d?.mensagem || 'Não foi possível localizar esta unidade escolar.';
-      document.getElementById('headerSchoolSubtitle').textContent = 'Unidade não encontrada';
-      return;
-    }
-    document.title = 'Portal Escolar | ' + d.nomeEscola;
-    document.getElementById('headerSchoolName').textContent = d.nomeEscola.toUpperCase();
-    document.getElementById('headerSchoolSubtitle').textContent = d.subtitulo;
-    document.getElementById('footerSchoolName').textContent = d.nomeEscola;
-    document.getElementById('footerSchoolSubtitle').textContent = d.subtitulo;
-    document.getElementById('headerLogoInitial').textContent = (d.nomeEscola.trim().charAt(0) || 'E').toUpperCase();
-    if (d.corPrimaria) document.documentElement.style.setProperty('--navy', d.corPrimaria);
-    if (d.corSecundaria) document.documentElement.style.setProperty('--blue', d.corSecundaria);
-    if (d.logoUrl) {
-      const img = document.getElementById('headerLogoImg');
-      img.src = normalizarUrlImagem(d.logoUrl);
-      img.style.display = 'block';
-      document.getElementById('headerLogoFallback').style.display = 'none';
-    }
-  }).withFailureHandler(() => {
-    document.getElementById('headerSchoolSubtitle').textContent = 'Erro ao carregar dados da unidade escolar.';
-  }).obterIdentidadeEscola();
-}
+const LABEL_CONSELHO = {
+  APROVADO_DIRETO: { texto: 'Aprovado direto', cls: 'b-green' },
+  APROVADO_PF: { texto: 'Aprovado na PF', cls: 'b-blue' },
+  APROVADO_CONSELHO: { texto: 'Aprov. Conselho', cls: 'b-purple' },
+  APROVADO_COM_PENDENCIA: { texto: 'Aprov. c/ pendência', cls: 'b-teal' },
+  AGUARDANDO_PF: { texto: 'Aguardando PF', cls: 'b-amber' },
+  RETIDO: { texto: 'Retido', cls: 'b-red' },
+  EM_APURACAO: { texto: 'Em apuração', cls: 'b-slate' }
+};
 
 function trocar(area) {
   document.getElementById('areaAluno').classList.toggle('hidden', area !== 'aluno');
@@ -668,18 +1273,20 @@ function trocar(area) {
 function aviso(id, txt, tipo = 'error') {
   const e = document.getElementById(id);
   e.textContent = txt;
-  e.className = 'notice ' + tipo;
+  e.className = 'notice ' + tipo + (id === 'gestaoMsg' || id === 'msgConselhoFinal' ? ' no-print' : '');
   e.style.display = 'block';
 }
 
 function consultar(ev) {
   ev.preventDefault();
   const b = document.getElementById('btnConsulta');
-  b.disabled = true; b.textContent = 'CONSULTANDO...';
+  b.disabled = true;
+  b.textContent = 'CONSULTANDO...';
   document.getElementById('msgAluno').style.display = 'none';
   document.getElementById('resultado').classList.add('hidden');
   google.script.run.withSuccessHandler(d => {
-    b.disabled = false; b.textContent = 'CONSULTAR RESULTADO';
+    b.disabled = false;
+    b.textContent = 'CONSULTAR RESULTADO';
     if (!d || !d.ok) { aviso('msgAluno', d?.mensagem || 'Não foi possível consultar.'); return; }
     document.getElementById('resultado').classList.remove('hidden');
     document.getElementById('nome').textContent = d.estudante;
@@ -687,15 +1294,69 @@ function consultar(ev) {
     document.getElementById('ano').textContent = 'Ano letivo: ' + d.ano;
     document.getElementById('situacao').textContent = d.situacaoTexto;
     document.getElementById('faixa').className = 'status ' + d.situacao.toLowerCase();
-    const box = document.getElementById('componentes'); box.replaceChildren();
-    if (!d.componentesPendentes.length) {
-      const p = document.createElement('p'); p.className = 'notice success'; p.style.display = 'block';
-      p.textContent = 'Não há componentes curriculares pendentes.'; box.appendChild(p);
+
+    const lista = d.componentes || d.componentesPendentes || [];
+    const box = document.getElementById('componentes');
+    box.replaceChildren();
+
+    if (!lista.length) {
+      const p = document.createElement('p');
+      p.className = 'notice success';
+      p.style.display = 'block';
+      p.textContent = 'Nenhum componente avaliativo encontrado para esta turma.';
+      box.appendChild(p);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.style.overflowX = 'auto';
+      const table = document.createElement('table');
+      const thead = document.createElement('thead');
+      const trHead = document.createElement('tr');
+      ['Componente curricular', 'Média anual', 'Prova final', 'Nota final', 'Situação'].forEach(col => {
+        const th = document.createElement('th');
+        th.textContent = col;
+        trHead.appendChild(th);
+      });
+      thead.appendChild(trHead);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      lista.forEach(c => {
+        const tr = document.createElement('tr');
+
+        const tdNome = document.createElement('td');
+        tdNome.style.fontWeight = '600';
+        tdNome.textContent = c.nome;
+
+        const tdMedia = document.createElement('td');
+        tdMedia.textContent = c.mediaAnual || '—';
+
+        const tdPf = document.createElement('td');
+        tdPf.textContent = c.provaFinal || '—';
+
+        const tdFinal = document.createElement('td');
+        tdFinal.style.fontWeight = '800';
+        tdFinal.style.color = 'var(--navy)';
+        tdFinal.textContent = c.notaFinal || '—';
+
+        const tdSit = document.createElement('td');
+        const badge = document.createElement('span');
+        const st = String(c.status || '').toUpperCase();
+        badge.textContent = c.situacao;
+        badge.className = 'badge ' + (st === 'APROVADO' ? 'b-green' : st === 'PENDENTE' ? 'b-red' : 'b-amber');
+        tdSit.appendChild(badge);
+
+        tr.append(tdNome, tdMedia, tdPf, tdFinal, tdSit);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      box.appendChild(wrap);
     }
-    d.componentesPendentes.forEach(c => { const p = document.createElement('p'); p.textContent = c.nome + ' — ' + c.situacao; box.appendChild(p); });
+
     document.getElementById('orientacao').textContent = d.orientacao || 'Procure a escola em caso de dúvidas.';
   }).withFailureHandler(() => {
-    b.disabled = false; b.textContent = 'CONSULTAR RESULTADO';
+    b.disabled = false;
+    b.textContent = 'CONSULTAR RESULTADO';
     aviso('msgAluno', 'Falha temporária. Tente novamente mais tarde.');
   }).consultarResultado(document.getElementById('siaep').value, document.getElementById('nascimento').value);
 }
@@ -713,9 +1374,15 @@ function preencherContextoProfessor(d) {
   if (d.ehGestor) document.getElementById('tabGestao').classList.remove('hidden');
   const sel = document.getElementById('atribuicao');
   sel.replaceChildren();
-  const op0 = document.createElement('option'); op0.value = ''; op0.textContent = 'Selecione sua atribuição'; sel.appendChild(op0);
+  const op0 = document.createElement('option');
+  op0.value = '';
+  op0.textContent = 'Selecione sua atribuição';
+  sel.appendChild(op0);
   d.atribuicoes.forEach((a, i) => {
-    const o = document.createElement('option'); o.value = String(i); o.textContent = a.turma + ' — ' + a.componente; sel.appendChild(o);
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = a.turma + ' — ' + a.componente;
+    sel.appendChild(o);
   });
   document.getElementById('profLoginWrap').classList.add('hidden');
   document.getElementById('profStatus').style.display = 'none';
@@ -723,7 +1390,7 @@ function preencherContextoProfessor(d) {
 }
 
 function iniciarProfessor() {
-  const token = sessionStorage.getItem(TOKEN_KEY);
+  const token = sessionStorage.getItem('elouf_token');
   if (!token) {
     document.getElementById('profLoginWrap').classList.remove('hidden');
     document.getElementById('profConteudo').classList.add('hidden');
@@ -740,37 +1407,34 @@ function iniciarProfessor() {
 function fazerLoginProfessor(ev) {
   ev.preventDefault();
   const btn = document.getElementById('btnLoginProf');
-  btn.disabled = true; btn.textContent = 'ENTRANDO...';
+  btn.disabled = true;
+  btn.textContent = 'ENTRANDO...';
   document.getElementById('profStatus').style.display = 'none';
+  const email = document.getElementById('loginEmail').value;
+  const senha = document.getElementById('loginSenha').value;
   google.script.run.withSuccessHandler(d => {
-    btn.disabled = false; btn.textContent = 'ENTRAR';
+    btn.disabled = false;
+    btn.textContent = 'ENTRAR';
     if (!d || !d.ok) { aviso('profStatus', d?.mensagem || 'Não foi possível entrar.'); return; }
-    sessionStorage.setItem(TOKEN_KEY, d.token);
+    sessionStorage.setItem('elouf_token', d.token);
     document.getElementById('loginSenha').value = '';
     preencherContextoProfessor(d);
   }).withFailureHandler(() => {
-    btn.disabled = false; btn.textContent = 'ENTRAR';
+    btn.disabled = false;
+    btn.textContent = 'ENTRAR';
     aviso('profStatus', 'Falha de conexão com o servidor. Tente novamente.');
-  }).loginProfessor(document.getElementById('loginEmail').value, document.getElementById('loginSenha').value);
+  }).loginProfessor(email, senha);
 }
 
 function sairProfessor(silencioso) {
-  sessionStorage.removeItem(TOKEN_KEY);
-  contexto = null; alunos = [];
+  sessionStorage.removeItem('elouf_token');
+  contexto = null;
+  alunos = [];
   document.getElementById('profConteudo').classList.add('hidden');
   document.getElementById('gradeWrap').classList.add('hidden');
   document.getElementById('tabGestao').classList.add('hidden');
   document.getElementById('profLoginWrap').classList.remove('hidden');
   if (!silencioso) aviso('profStatus', 'Você saiu da Área do professor.', 'info');
-}
-
-function executarManutencao(metodo, pergunta) {
-  if (!confirm(pergunta)) return;
-  aviso('manutencaoMsg', 'Executando operação na planilha...', 'info');
-  google.script.run[metodo]().withSuccessHandler(d => {
-    aviso('manutencaoMsg', d?.mensagem || 'Concluído.', d?.ok ? 'success' : 'error');
-    if (d?.ok) carregarPainelGestao();
-  }).withFailureHandler(e => aviso('manutencaoMsg', e?.message || 'Falha ao executar manutenção.'));
 }
 
 function carregarAlunos() {
@@ -781,10 +1445,11 @@ function carregarAlunos() {
   google.script.run.withSuccessHandler(d => {
     if (!d || !d.ok) { aviso('msgProfessor', d?.mensagem || 'Erro ao carregar.'); return; }
     alunos = d.alunos;
-    const tb = document.getElementById('linhas'); tb.replaceChildren();
+    const tb = document.getElementById('linhas');
+    tb.replaceChildren();
     alunos.forEach((a, i) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = '<td></td><td><input inputmode="decimal" placeholder="—"></td><td><input inputmode="decimal" placeholder="—"></td><td><button type="button" class="save-one" onclick="salvarIndividual(' + i + ')">SALVAR</button></td>';
+      tr.innerHTML = '<td></td><td><input inputmode="decimal" placeholder="—" aria-label="Média anual"></td><td><input inputmode="decimal" placeholder="—" aria-label="Nota da prova final"></td><td><button type="button" class="save-one" onclick="salvarIndividual(' + i + ')">SALVAR</button></td>';
       tr.cells[0].textContent = a.nome;
       tr.cells[1].firstChild.value = a.media;
       tr.cells[2].firstChild.value = a.prova;
@@ -792,69 +1457,98 @@ function carregarAlunos() {
       tb.appendChild(tr);
     });
     document.getElementById('gradeWrap').classList.remove('hidden');
-    aviso('msgProfessor', alunos.length + ' estudante(s) carregados.', 'success');
+    aviso('msgProfessor', alunos.length + ' estudante(s) carregados. Use SALVAR na linha do estudante ou SALVAR LANÇAMENTOS EM LOTE.', 'success');
   }).withFailureHandler(() => aviso('msgProfessor', 'Falha ao carregar a turma.')).listarAlunosParaLancamento(a.turma, a.componente);
 }
 
 function obterAlteracaoDaLinha(i) {
   const tr = document.querySelector('#linhas tr[data-index="' + i + '"]');
   if (!tr) throw new Error('Linha do estudante não encontrada.');
-  return { codigo: alunos[i].codigo, media: tr.cells[1].querySelector('input').value, prova: tr.cells[2].querySelector('input').value };
+  return {
+    codigo: alunos[i].codigo,
+    media: tr.cells[1].querySelector('input').value,
+    prova: tr.cells[2].querySelector('input').value
+  };
 }
 
 function salvarIndividual(i) {
-  const v = document.getElementById('atribuicao').value; if (v === '') return;
-  const a = contexto.atribuicoes[Number(v)], tr = document.querySelector('#linhas tr[data-index="' + i + '"]');
+  const v = document.getElementById('atribuicao').value;
+  if (v === '') return;
+  const a = contexto.atribuicoes[Number(v)];
+  const tr = document.querySelector('#linhas tr[data-index="' + i + '"]');
   const btn = tr.querySelector('.save-one');
   let alteracao;
   try { alteracao = obterAlteracaoDaLinha(i); } catch (e) { aviso('msgProfessor', e.message); return; }
   if (!confirm('Confirma salvar as notas de ' + alunos[i].nome + ' em ' + a.componente + '?')) return;
-  btn.disabled = true; btn.textContent = 'SALVANDO...';
+  btn.disabled = true;
+  btn.textContent = 'SALVANDO...';
   google.script.run.withSuccessHandler(d => {
-    btn.disabled = false; btn.textContent = 'SALVAR';
+    btn.disabled = false;
+    btn.textContent = 'SALVAR';
     aviso('msgProfessor', d?.mensagem || 'Operação concluída.', d?.ok ? 'success' : 'error');
   }).withFailureHandler(e => {
-    btn.disabled = false; btn.textContent = 'SALVAR';
+    btn.disabled = false;
+    btn.textContent = 'SALVAR';
     aviso('msgProfessor', e?.message || 'Erro ao salvar.');
   }).salvarLancamentos(a.turma, a.componente, [alteracao]);
 }
 
 function salvar() {
-  const v = document.getElementById('atribuicao').value; if (v === '') return;
-  const a = contexto.atribuicoes[Number(v)], linhas = [...document.querySelectorAll('#linhas tr')];
+  const v = document.getElementById('atribuicao').value;
+  if (v === '') return;
+  const a = contexto.atribuicoes[Number(v)];
+  const linhas = [...document.querySelectorAll('#linhas tr')];
   const alteracoes = linhas.map(tr => obterAlteracaoDaLinha(Number(tr.dataset.index)));
   if (!confirm('Confirma o salvamento em lote das notas de ' + alteracoes.length + ' estudante(s) em ' + a.componente + '?')) return;
-  const btn = document.getElementById('btnSalvarLote'); btn.disabled = true; btn.textContent = 'SALVANDO...';
+  const btn = document.getElementById('btnSalvarLote');
+  btn.disabled = true;
+  btn.textContent = 'SALVANDO...';
   google.script.run.withSuccessHandler(d => {
-    btn.disabled = false; btn.textContent = 'SALVAR LANÇAMENTOS EM LOTE';
+    btn.disabled = false;
+    btn.textContent = 'SALVAR LANÇAMENTOS EM LOTE';
     aviso('msgProfessor', d?.mensagem || 'Operação concluída.', d?.ok ? 'success' : 'error');
   }).withFailureHandler(e => {
-    btn.disabled = false; btn.textContent = 'SALVAR LANÇAMENTOS EM LOTE';
+    btn.disabled = false;
+    btn.textContent = 'SALVAR LANÇAMENTOS EM LOTE';
     aviso('msgProfessor', e?.message || 'Erro ao salvar.');
   }).salvarLancamentos(a.turma, a.componente, alteracoes);
 }
 
 let linhasAcompanhamentoUI = [];
+
 function carregarRegistrosAcompanhamentoGestao() {
-  const tbody = document.getElementById('tabelaRegistrosAcompanhamento'); if (!tbody) return;
+  const tbody = document.getElementById('tabelaRegistrosAcompanhamento');
+  if (!tbody) return;
   tbody.replaceChildren();
   const msg = document.getElementById('msgRegistrosAcompanhamento');
-  msg.style.display = 'block'; msg.className = 'notice info'; msg.textContent = 'Carregando registros de acompanhamento...';
+  msg.style.display = 'block';
+  msg.className = 'notice info';
+  msg.textContent = 'Carregando registros de acompanhamento...';
   google.script.run.withSuccessHandler(d => {
-    if (!d || !d.ok) { msg.className = 'notice error'; msg.textContent = d?.mensagem || 'Não foi possível carregar os registros.'; return; }
+    if (!d || !d.ok) {
+      msg.className = 'notice error';
+      msg.textContent = d?.mensagem || 'Não foi possível carregar os registros.';
+      return;
+    }
     const mapa = new Map((d.registros || []).map(r => [JSON.stringify([r.email, r.turma, r.componente]), r]));
     linhasAcompanhamentoUI = [];
     (window.dadosAcompanhamentoProfessores?.progressoProfessores || []).forEach(p => {
       (p.componentes || []).filter(c => Number(c.mediasPendentes || 0) > 0).forEach(c => {
         const chave = JSON.stringify([p.email, c.turma, c.componente]);
-        linhasAcompanhamentoUI.push({ email: p.email, professor: p.professor, turma: c.turma, componente: c.componente, pendentes: c.mediasPendentes, salvo: mapa.get(chave) || {} });
+        const salvo = mapa.get(chave) || {};
+        linhasAcompanhamentoUI.push({
+          email: p.email, professor: p.professor, turma: c.turma, componente: c.componente,
+          pendentes: c.mediasPendentes, salvo
+        });
       });
     });
     tbody.replaceChildren();
     linhasAcompanhamentoUI.forEach((r, i) => {
       const tr = document.createElement('tr');
       const td = v => { const x = document.createElement('td'); x.textContent = v; return x; };
-      tr.appendChild(td(r.professor)); tr.appendChild(td(r.turma + ' — ' + r.componente)); tr.appendChild(td(r.pendentes));
+      tr.appendChild(td(r.professor));
+      tr.appendChild(td(r.turma + ' — ' + r.componente));
+      tr.appendChild(td(r.pendentes));
       const campo = (tipo, valor) => {
         const x = document.createElement(tipo === 'textarea' ? 'textarea' : 'input');
         if (tipo !== 'textarea') x.type = tipo;
@@ -865,67 +1559,133 @@ function carregarRegistrosAcompanhamentoGestao() {
       const dc = campo('date', r.salvo.dataCobranca || '');
       const dp = campo('date', r.salvo.prazo || '');
       const st = document.createElement('select');
-      ['Pendente', 'Justificado', 'Regularizado'].forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; st.appendChild(o); });
+      ['Pendente', 'Justificado', 'Regularizado'].forEach(s => {
+        const o = document.createElement('option');
+        o.value = s;
+        o.textContent = s;
+        st.appendChild(o);
+      });
       st.value = r.salvo.situacao || 'Pendente';
       st.style.cssText = 'min-width:125px;padding:8px;border:1px solid #cbd7e0;border-radius:6px;';
-      const just = campo('textarea', r.salvo.justificativa || ''); just.rows = 2; just.placeholder = 'Justificativa'; just.style.minWidth = '210px';
+      const just = campo('textarea', r.salvo.justificativa || '');
+      just.rows = 2;
+      just.placeholder = 'Justificativa ou observação';
+      just.style.minWidth = '210px';
       [dc, dp, st, just].forEach((x, j) => { x.dataset.campo = ['dataCobranca', 'prazo', 'situacao', 'justificativa'][j]; });
       [dc, dp, st, just].forEach(el => { const c = td(''); c.appendChild(el); tr.appendChild(c); });
-      const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'SALVAR'; btn.style.cssText = 'margin:0;padding:9px 12px;white-space:nowrap;';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'SALVAR';
+      btn.style.cssText = 'margin:0;padding:9px 12px;white-space:nowrap;';
       btn.addEventListener('click', () => salvarRegistroAcompanhamentoUI(i, tr, btn));
-      const ac = td(''); ac.appendChild(btn); tr.appendChild(ac);
+      const ac = td('');
+      ac.appendChild(btn);
+      tr.appendChild(ac);
+      tr.dataset.index = String(i);
       tbody.appendChild(tr);
     });
-    msg.className = 'notice success'; msg.textContent = linhasAcompanhamentoUI.length + ' atribuição(ões) com pendências.';
-  }).withFailureHandler(e => { msg.className = 'notice error'; msg.textContent = e?.message || 'Falha ao carregar.'; }).listarRegistrosAcompanhamentoGestao();
+    msg.className = 'notice success';
+    msg.textContent = linhasAcompanhamentoUI.length + ' atribuição(ões) com pendências disponíveis para acompanhamento.';
+  }).withFailureHandler(e => {
+    msg.className = 'notice error';
+    msg.textContent = e?.message || 'Falha ao carregar registros.';
+  }).listarRegistrosAcompanhamentoGestao();
 }
 
 function salvarRegistroAcompanhamentoUI(i, tr, btn) {
   const r = linhasAcompanhamentoUI[i];
   const dados = { email: r.email, turma: r.turma, componente: r.componente };
-  tr.querySelectorAll('[data-campo]').forEach(el => dados[el.dataset.campo] = el.value);
-  btn.disabled = true; btn.textContent = 'SALVANDO...';
+  tr.querySelectorAll('[data-campo]').forEach(el => { dados[el.dataset.campo] = el.value; });
+  btn.disabled = true;
+  btn.textContent = 'SALVANDO...';
   google.script.run.withSuccessHandler(d => {
-    btn.disabled = false; btn.textContent = 'SALVAR';
-    aviso('msgRegistrosAcompanhamento', d?.mensagem || 'Erro.', d?.ok ? 'success' : 'error');
+    btn.disabled = false;
+    btn.textContent = 'SALVAR';
+    const msg = document.getElementById('msgRegistrosAcompanhamento');
+    msg.style.display = 'block';
+    msg.className = 'notice ' + (d?.ok ? 'success' : 'error');
+    msg.textContent = d?.mensagem || 'Não foi possível salvar.';
     if (d?.ok) carregarRegistrosAcompanhamentoGestao();
-  }).withFailureHandler(e => { btn.disabled = false; btn.textContent = 'SALVAR'; aviso('msgRegistrosAcompanhamento', e?.message || 'Falha.'); }).salvarRegistroAcompanhamentoGestao(dados);
+  }).withFailureHandler(e => {
+    btn.disabled = false;
+    btn.textContent = 'SALVAR';
+    const msg = document.getElementById('msgRegistrosAcompanhamento');
+    msg.style.display = 'block';
+    msg.className = 'notice error';
+    msg.textContent = e?.message || 'Falha ao salvar o acompanhamento.';
+  }).salvarRegistroAcompanhamentoGestao(dados);
 }
 
-let cacheEstudantesGestao = [], codigoEdicaoEstudante = '';
+let cacheEstudantesGestao = [];
+let codigoEdicaoEstudante = '';
+
 function carregarEstudantesGestao() {
-  aviso('msgListaEstudantes', 'Carregando estudantes...', 'info');
-  google.script.run.withSuccessHandler(d => {
-    if (!d || !d.ok) { aviso('msgListaEstudantes', d?.mensagem || 'Erro ao carregar.'); return; }
-    cacheEstudantesGestao = d.estudantes || [];
-    const sel = document.getElementById('cadTurma'), atual = sel.value;
-    sel.replaceChildren(); const op = document.createElement('option'); op.value = ''; op.textContent = 'Selecione'; sel.appendChild(op);
-    (d.turmas || []).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o); });
-    if (atual) sel.value = atual;
-    const tb = document.getElementById('tabelaEstudantesGestao'); tb.replaceChildren();
-    cacheEstudantesGestao.forEach((e, i) => {
-      const tr = document.createElement('tr');
-      [e.codigo, e.nome, e.turma, e.nascimento, e.ativo ? 'Ativo' : 'Inativo', e.decisaoConselho === 'SIM' ? 'Sim' : 'Não'].forEach(v => {
-        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
-      });
-      const td = document.createElement('td');
-      const editar = document.createElement('button'); editar.type = 'button'; editar.textContent = 'EDITAR'; editar.style.cssText = 'margin:0 5px 4px 0;padding:7px 9px'; editar.addEventListener('click', () => editarEstudanteGestao(i));
-      const situacao = document.createElement('button'); situacao.type = 'button'; situacao.textContent = e.ativo ? 'INATIVAR' : 'REATIVAR'; situacao.style.cssText = 'margin:0;padding:7px 9px;background:' + (e.ativo ? '#9e222d' : '#146c43');
-      situacao.addEventListener('click', () => alterarSituacaoEstudanteUI(e));
-      td.append(editar, situacao); tr.appendChild(td); tb.appendChild(tr);
-    });
-    aviso('msgListaEstudantes', d.total + ' estudante(s) encontrado(s).', 'success');
-  }).withFailureHandler(e => aviso('msgListaEstudantes', e?.message || 'Falha.')).listarEstudantesGestao({
+  const msg = document.getElementById('msgListaEstudantes');
+  msg.style.display = 'block';
+  msg.className = 'notice info';
+  msg.textContent = 'Carregando estudantes...';
+  const filtro = {
     termo: document.getElementById('filtroEstudantesGestao').value,
     situacao: document.getElementById('situacaoEstudantesGestao').value,
     limite: 1000
-  });
+  };
+  google.script.run.withSuccessHandler(d => {
+    if (!d || !d.ok) {
+      msg.className = 'notice error';
+      msg.textContent = d?.mensagem || 'Não foi possível carregar a base.';
+      return;
+    }
+    cacheEstudantesGestao = d.estudantes || [];
+    const sel = document.getElementById('cadTurma'), atual = sel.value;
+    sel.replaceChildren();
+    const op = document.createElement('option');
+    op.value = '';
+    op.textContent = 'Selecione';
+    sel.appendChild(op);
+    (d.turmas || []).forEach(t => {
+      const o = document.createElement('option');
+      o.value = t;
+      o.textContent = t;
+      sel.appendChild(o);
+    });
+    if (atual) sel.value = atual;
+    const tb = document.getElementById('tabelaEstudantesGestao');
+    tb.replaceChildren();
+    cacheEstudantesGestao.forEach((e, i) => {
+      const tr = document.createElement('tr');
+      [e.codigo, e.nome, e.turma, e.nascimento, e.ativo ? 'Ativo' : 'Inativo', e.decisaoConselho === 'SIM' ? 'Sim' : 'Não'].forEach(v => {
+        const td = document.createElement('td');
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      const td = document.createElement('td');
+      const editar = document.createElement('button');
+      editar.type = 'button';
+      editar.textContent = 'EDITAR';
+      editar.style.cssText = 'margin:0 5px 4px 0;padding:7px 9px';
+      editar.addEventListener('click', () => editarEstudanteGestao(i));
+      td.appendChild(editar);
+      const situacao = document.createElement('button');
+      situacao.type = 'button';
+      situacao.textContent = e.ativo ? 'INATIVAR' : 'REATIVAR';
+      situacao.style.cssText = 'margin:0;padding:7px 9px;background:' + (e.ativo ? '#9e222d' : '#146c43');
+      situacao.addEventListener('click', () => alterarSituacaoEstudanteUI(e));
+      td.appendChild(situacao);
+      tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+    msg.className = 'notice success';
+    msg.textContent = d.total + ' estudante(s) encontrado(s).';
+  }).withFailureHandler(e => {
+    msg.className = 'notice error';
+    msg.textContent = e?.message || 'Falha ao consultar estudantes.';
+  }).listarEstudantesGestao(filtro);
 }
 
 function novoEstudanteGestao() {
   codigoEdicaoEstudante = '';
   document.getElementById('tituloFormEstudante').textContent = 'Cadastrar estudante';
-  ['cadCodigo', 'cadNome', 'cadNascimento'].forEach(id => document.getElementById(id).value = '');
+  ['cadCodigo', 'cadNome', 'cadNascimento'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('cadCodigo').disabled = false;
   document.getElementById('cadTurma').value = '';
   document.getElementById('cadConselho').value = 'NAO';
@@ -934,19 +1694,25 @@ function novoEstudanteGestao() {
 }
 
 function editarEstudanteGestao(i) {
-  const e = cacheEstudantesGestao[i]; if (!e) return;
+  const e = cacheEstudantesGestao[i];
+  if (!e) return;
   codigoEdicaoEstudante = e.codigo;
   document.getElementById('tituloFormEstudante').textContent = 'Editar estudante — ' + e.nome;
-  document.getElementById('cadCodigo').value = e.codigo; document.getElementById('cadCodigo').disabled = true;
+  document.getElementById('cadCodigo').value = e.codigo;
+  document.getElementById('cadCodigo').disabled = true;
   document.getElementById('cadNome').value = e.nome;
   const turmaSelect = document.getElementById('cadTurma');
   if (!Array.from(turmaSelect.options).some(o => o.value === e.turma)) {
-    const opcao = document.createElement('option'); opcao.value = e.turma; opcao.textContent = e.turma; turmaSelect.appendChild(opcao);
+    const opcao = document.createElement('option');
+    opcao.value = e.turma;
+    opcao.textContent = e.turma + ' (turma atual)';
+    turmaSelect.appendChild(opcao);
   }
   turmaSelect.value = e.turma;
   document.getElementById('cadNascimento').value = e.nascimento;
   document.getElementById('cadConselho').value = e.decisaoConselho === 'SIM' ? 'SIM' : 'NAO';
   document.getElementById('formEstudanteGestao').classList.remove('hidden');
+  document.getElementById('formEstudanteGestao').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function cancelarEdicaoEstudante() {
@@ -964,48 +1730,836 @@ function salvarEstudanteGestaoUI() {
     decisaoConselho: document.getElementById('cadConselho').value
   };
   const b = document.querySelector('#formEstudanteGestao button[onclick="salvarEstudanteGestaoUI()"]');
-  b.disabled = true; b.textContent = 'SALVANDO...';
+  b.disabled = true;
+  b.textContent = 'SALVANDO...';
   google.script.run.withSuccessHandler(d => {
-    b.disabled = false; b.textContent = 'SALVAR CADASTRO';
-    aviso('msgFormEstudante', d?.mensagem || 'Erro.', d?.ok ? 'success' : 'error');
+    b.disabled = false;
+    b.textContent = 'SALVAR CADASTRO';
+    const msg = document.getElementById('msgFormEstudante');
+    msg.style.display = 'block';
+    msg.className = 'notice ' + (d?.ok ? 'success' : 'error');
+    msg.textContent = d?.mensagem || 'Não foi possível salvar.';
     if (d?.ok) { cancelarEdicaoEstudante(); carregarEstudantesGestao(); carregarPainelGestao(); }
-  }).withFailureHandler(e => { b.disabled = false; b.textContent = 'SALVAR CADASTRO'; aviso('msgFormEstudante', e?.message || 'Falha.'); }).salvarEstudanteGestao(dados);
+  }).withFailureHandler(e => {
+    b.disabled = false;
+    b.textContent = 'SALVAR CADASTRO';
+    const msg = document.getElementById('msgFormEstudante');
+    msg.style.display = 'block';
+    msg.className = 'notice error';
+    msg.textContent = e?.message || 'Falha ao salvar cadastro.';
+  }).salvarEstudanteGestao(dados);
 }
 
 function alterarSituacaoEstudanteUI(e) {
   const acao = e.ativo ? 'INATIVAR' : 'REATIVAR';
-  if (!confirm('Confirma ' + acao.toLowerCase() + ' ' + e.nome + '?')) return;
+  const pergunta = acao === 'INATIVAR'
+    ? 'Confirma a inativação de ' + e.nome + '? Os resultados acadêmicos serão preservados.'
+    : 'Confirma a reativação de ' + e.nome + '?';
+  if (!confirm(pergunta)) return;
   google.script.run.withSuccessHandler(d => {
-    aviso('msgListaEstudantes', d?.mensagem || 'Concluído.', d?.ok ? 'success' : 'error');
+    aviso('msgListaEstudantes', d?.mensagem || 'Operação concluída.', d?.ok ? 'success' : 'error');
     if (d?.ok) { carregarEstudantesGestao(); carregarPainelGestao(); }
-  }).withFailureHandler(err => aviso('msgListaEstudantes', err?.message || 'Falha.')).alterarSituacaoEstudanteGestao(e.codigo, acao);
+  }).withFailureHandler(err => aviso('msgListaEstudantes', err?.message || 'Falha ao alterar situação.')).alterarSituacaoEstudanteGestao(e.codigo, acao);
 }
 
 function validarImportacaoEstudantesUI() {
   const file = document.getElementById('arquivoImportarEstudantes').files[0];
+  const msg = document.getElementById('msgImportarEstudantes');
   if (!file) { aviso('msgImportarEstudantes', 'Selecione um arquivo CSV.'); return; }
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const linhas = String(reader.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(x => x.trim());
       if (linhas.length < 2) throw new Error('O arquivo não contém registros.');
-      const separar = l => { const out = []; let cur = '', q = false; for (let i = 0; i < l.length; i++) { const c = l[i]; if (c === '"' && l[i + 1] === '"' && q) { cur += '"'; i++; } else if (c === '"') q = !q; else if ((c === ';' || c === ',') && !q) { out.push(cur.trim()); cur = ''; } else cur += c; } out.push(cur.trim()); return out; };
+      const separar = l => {
+        const out = [];
+        let cur = '', q = false;
+        for (let i = 0; i < l.length; i++) {
+          const c = l[i];
+          if (c === '"' && l[i + 1] === '"' && q) { cur += '"'; i++; }
+          else if (c === '"') q = !q;
+          else if ((c === ';' || c === ',') && !q) { out.push(cur.trim()); cur = ''; }
+          else cur += c;
+        }
+        out.push(cur.trim());
+        return out;
+      };
       const cab = separar(linhas[0]).map(x => x.toUpperCase());
-      const idx = { codigo: cab.indexOf('CODIGO_SIAEP'), nome: cab.indexOf('NOME'), turma: cab.indexOf('TURMA'), nascimento: cab.indexOf('DATA_NASCIMENTO'), decisaoConselho: cab.indexOf('DECISAO_CONSELHO') };
+      const idx = {
+        codigo: cab.indexOf('CODIGO_SIAEP'),
+        nome: cab.indexOf('NOME'),
+        turma: cab.indexOf('TURMA'),
+        nascimento: cab.indexOf('DATA_NASCIMENTO'),
+        decisaoConselho: cab.indexOf('DECISAO_CONSELHO')
+      };
       if (Object.values(idx).some(i => i < 0)) throw new Error('Cabeçalhos obrigatórios ausentes.');
-      const registros = linhas.slice(1).map(l => { const c = separar(l); return { codigo: c[idx.codigo], nome: c[idx.nome], turma: c[idx.turma], nascimento: c[idx.nascimento], decisaoConselho: c[idx.decisaoConselho] || 'NAO' }; });
-      if (!confirm('Importar ' + registros.length + ' registro(s)?')) return;
-      aviso('msgImportarEstudantes', 'Validando e importando...', 'info');
+      const registros = linhas.slice(1).map(l => {
+        const c = separar(l);
+        return {
+          codigo: c[idx.codigo],
+          nome: c[idx.nome],
+          turma: c[idx.turma],
+          nascimento: c[idx.nascimento],
+          decisaoConselho: c[idx.decisaoConselho] || 'NAO'
+        };
+      });
+      if (!confirm('O arquivo contém ' + registros.length + ' registro(s). Continuar?')) return;
+      msg.style.display = 'block';
+      msg.className = 'notice info';
+      msg.textContent = 'Validando e importando...';
       google.script.run.withSuccessHandler(d => {
-        let txt = d?.mensagem || 'Não concluído.';
-        if (d?.erros?.length) txt += ' ' + d.erros.slice(0, 12).map(x => 'Linha ' + x.linha + ': ' + x.problemas).join(' | ');
-        aviso('msgImportarEstudantes', txt, d?.ok ? 'success' : 'error');
-        if (d?.ok) { document.getElementById('arquivoImportarEstudantes').value = ''; carregarEstudantesGestao(); carregarPainelGestao(); }
-      }).withFailureHandler(e => aviso('msgImportarEstudantes', e?.message || 'Falha.')).importarEstudantesGestao(registros);
-    } catch (e) { aviso('msgImportarEstudantes', e.message || 'Erro ao ler CSV.'); }
+        msg.className = 'notice ' + (d?.ok ? 'success' : 'error');
+        msg.textContent = d?.mensagem || 'Importação não concluída.';
+        if (d?.erros?.length) {
+          msg.textContent += ' ' + d.erros.slice(0, 12).map(x => 'Linha ' + x.linha + ': ' + x.problemas).join(' | ');
+        }
+        if (d?.ok) {
+          document.getElementById('arquivoImportarEstudantes').value = '';
+          carregarEstudantesGestao();
+          carregarPainelGestao();
+        }
+      }).withFailureHandler(e => {
+        msg.className = 'notice error';
+        msg.textContent = e?.message || 'Falha na importação.';
+      }).importarEstudantesGestao(registros);
+    } catch (e) {
+      msg.style.display = 'block';
+      msg.className = 'notice error';
+      msg.textContent = e.message || 'Não foi possível ler o CSV.';
+    }
   };
   reader.readAsText(file, 'UTF-8');
 }
+
+function trocarSubGestao(sec) {
+  ['Visao', 'Turmas', 'Profs', 'ProvaFinal', 'Conselho', 'Cadastros', 'Auditoria'].forEach(nome => {
+    document.getElementById('gestaoSec' + nome).classList.toggle('hidden', nome !== sec);
+    document.getElementById('subBtn' + nome).classList.toggle('active', nome === sec);
+  });
+  if (sec === 'Cadastros' && contexto?.ehGestor && !cacheEstudantesGestao.length) {
+    carregarEstudantesGestao();
+  }
+}
+
+function selecionarTurmaProgresso(turma) {
+  const sel = document.getElementById('filtroTurmaProgresso');
+  sel.value = turma;
+  document.getElementById('filtroPendentesProgresso').checked = false;
+  renderizarProgressoComponentes();
+  document.getElementById('boxComponentesTurma').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderizarProgressoComponentes() {
+  const d = window.dadosAcompanhamentoProfessores;
+  const tp = document.getElementById('tabelaProgresso');
+  if (!d || !tp) return;
+  tp.replaceChildren();
+
+  const turmaSel = document.getElementById('filtroTurmaProgresso').value;
+  const apenasPend = document.getElementById('filtroPendentesProgresso').checked;
+
+  const lista = (d.progresso || []).filter(x => {
+    if (turmaSel && turmaSel !== 'TODAS' && x.turma !== turmaSel) return false;
+    if (apenasPend && Number(x.pendentes || 0) === 0) return false;
+    return true;
+  });
+
+  if (!lista.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 8;
+    td.textContent = 'Nenhum componente encontrado para o filtro selecionado.';
+    tr.appendChild(td);
+    tp.appendChild(tr);
+    return;
+  }
+
+  lista.forEach(x => {
+    const tr = document.createElement('tr');
+    [x.turma, x.componente, x.professores, x.estudantes, x.mediaLancada, x.provaFinalLancada, x.pendentes, x.percentual + '%']
+      .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    tp.appendChild(tr);
+  });
+}
+
+function filtrarTabelaProfessores() {
+  const d = window.dadosAcompanhamentoProfessores;
+  const tprof = document.getElementById('tabelaProfessores');
+  if (!d || !tprof) return;
+  tprof.replaceChildren();
+
+  const termo = (document.getElementById('filtroBuscaProf').value || '').trim().toLowerCase();
+  const status = document.getElementById('filtroStatusProf').value;
+
+  const lista = (d.progressoProfessores || []).filter(p => {
+    if (Number(p.quantidadeComponentes || 0) === 0 || Number(p.lancamentosEsperados || 0) === 0) return false;
+    const pct = Number(p.percentual || 0);
+    if (status === 'PENDENTES' && pct >= 80) return false;
+    if (status === 'ZERO' && pct > 0) return false;
+    if (status === 'EM_DIA' && pct < 80) return false;
+    if (termo) {
+      const alvo = (p.professor + ' ' + p.email + ' ' + (p.turmas || []).join(' ')).toLowerCase();
+      if (!alvo.includes(termo)) return false;
+    }
+    return true;
+  });
+
+  if (!lista.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 7;
+    td.textContent = 'Nenhum professor encontrado com este filtro.';
+    tr.appendChild(td);
+    tprof.appendChild(tr);
+    return;
+  }
+
+  lista.forEach(p => {
+    const tr = document.createElement('tr');
+    [p.professor, (p.turmas || []).join(', '), p.quantidadeComponentes, p.mediasLancadas + '/' + p.lancamentosEsperados, p.mediasPendentes]
+      .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+
+    const tdPct = document.createElement('td');
+    tdPct.innerHTML = '<span class="pbar"><span style="width:' + Math.min(100, p.percentual) + '%"></span></span><strong>' + p.percentual + '%</strong>';
+    tr.appendChild(tdPct);
+
+    const tdAc = document.createElement('td');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-mini';
+    btn.textContent = 'DETALHES';
+    btn.addEventListener('click', () => {
+      document.getElementById('filtroProfDetalhe').value = p.email;
+      renderizarDetalheProfessor();
+      const det = document.getElementById('detalheProfWrap');
+      det.open = true;
+      det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    tdAc.appendChild(btn);
+    tr.appendChild(tdAc);
+    tprof.appendChild(tr);
+  });
+}
+
+function renderizarDetalheProfessor() {
+  const d = window.dadosAcompanhamentoProfessores;
+  const tdet = document.getElementById('tabelaDetalheProfessores');
+  if (!d || !tdet) return;
+  tdet.replaceChildren();
+  const emailSel = document.getElementById('filtroProfDetalhe').value;
+
+  (d.progressoProfessores || [])
+    .filter(p => Number(p.quantidadeComponentes || 0) > 0 && (!emailSel || p.email === emailSel))
+    .forEach(p => {
+      (p.componentes || []).forEach(c => {
+        const linha = document.createElement('tr');
+        [p.professor, c.turma, c.componente, c.estudantes, c.mediasLancadas, c.mediasPendentes, c.provasFinaisLancadas, c.percentual + '%']
+          .forEach(v => { const td = document.createElement('td'); td.textContent = v; linha.appendChild(td); });
+        tdet.appendChild(linha);
+      });
+    });
+}
+
+function inicializarFiltrosProvaFinal(lista) {
+  const selSerie = document.getElementById('filtroPfSerie');
+  if (!selSerie) return;
+  const serieAtual = selSerie.value;
+  selSerie.replaceChildren();
+  const op0 = document.createElement('option');
+  op0.value = '';
+  op0.textContent = 'Todas as séries';
+  selSerie.appendChild(op0);
+
+  const series = [...new Set(lista.map(x => x.serie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  series.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = s;
+    selSerie.appendChild(o);
+  });
+  if (serieAtual && series.includes(serieAtual)) selSerie.value = serieAtual;
+  atualizarOpcoesProvaFinal();
+}
+
+function atualizarOpcoesProvaFinal() {
+  const lista = window.dadosAcompanhamentoProfessores?.provaFinalLista || [];
+  const serieSel = document.getElementById('filtroPfSerie').value;
+  const base = serieSel ? lista.filter(x => x.serie === serieSel) : lista;
+
+  const selComp = document.getElementById('filtroPfComponente');
+  const compAtual = selComp.value;
+  selComp.replaceChildren();
+  const oc0 = document.createElement('option');
+  oc0.value = '';
+  oc0.textContent = 'Todos os componentes';
+  selComp.appendChild(oc0);
+  const comps = [...new Set(base.map(x => x.componente).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  comps.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c;
+    o.textContent = c;
+    selComp.appendChild(o);
+  });
+  if (compAtual && comps.includes(compAtual)) selComp.value = compAtual;
+
+  const selTurma = document.getElementById('filtroPfTurma');
+  const turmaAtual = selTurma.value;
+  selTurma.replaceChildren();
+  const ot0 = document.createElement('option');
+  ot0.value = '';
+  ot0.textContent = 'Todas as turmas';
+  selTurma.appendChild(ot0);
+  const turmas = [...new Set(base.map(x => x.turma).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  turmas.forEach(t => {
+    const o = document.createElement('option');
+    o.value = t;
+    o.textContent = t;
+    selTurma.appendChild(o);
+  });
+  if (turmaAtual && turmas.includes(turmaAtual)) selTurma.value = turmaAtual;
+}
+
+function obterProvaFinalFiltrada() {
+  const lista = window.dadosAcompanhamentoProfessores?.provaFinalLista || [];
+  const serie = document.getElementById('filtroPfSerie').value;
+  const comp = document.getElementById('filtroPfComponente').value;
+  const turma = document.getElementById('filtroPfTurma').value;
+  const status = document.getElementById('filtroPfStatus').value;
+
+  return lista.filter(x => {
+    if (serie && x.serie !== serie) return false;
+    if (comp && x.componente !== comp) return false;
+    if (turma && x.turma !== turma) return false;
+    if (status === 'AGUARDANDO' && x.statusPf !== 'AGUARDANDO') return false;
+    if (status === 'LANCADOS' && x.statusPf === 'AGUARDANDO') return false;
+    return true;
+  });
+}
+
+function renderizarListaProvaFinal() {
+  const container = document.getElementById('listaProvaFinalAgrupada');
+  const resumo = document.getElementById('resumoProvaFinal');
+  if (!container || !resumo) return;
+
+  const filtrados = obterProvaFinalFiltrada();
+  const alunosUnicos = new Set(filtrados.map(x => x.codigo)).size;
+  const aguardando = filtrados.filter(x => x.statusPf === 'AGUARDANDO').length;
+  const compsUnicos = new Set(filtrados.map(x => x.serie + '|' + x.componente)).size;
+
+  resumo.replaceChildren();
+  [
+    ['Ocorrências em PF', filtrados.length],
+    ['Estudantes distintos', alunosUnicos],
+    ['Aguardando nota PF', aguardando],
+    ['Componentes por série', compsUnicos]
+  ].forEach(([titulo, valor]) => {
+    const card = document.createElement('div');
+    card.className = 'status';
+    card.style.margin = '0';
+    const t = document.createElement('small');
+    t.textContent = titulo.toUpperCase();
+    const v = document.createElement('b');
+    v.textContent = valor;
+    card.append(t, v);
+    resumo.appendChild(card);
+  });
+
+  container.replaceChildren();
+  if (!filtrados.length) {
+    const p = document.createElement('p');
+    p.className = 'notice info';
+    p.style.display = 'block';
+    p.textContent = 'Nenhum estudante encontrado em prova final para os filtros selecionados.';
+    container.appendChild(p);
+    return;
+  }
+
+  const porSerie = new Map();
+  filtrados.forEach(item => {
+    if (!porSerie.has(item.serie)) porSerie.set(item.serie, new Map());
+    const mapaComp = porSerie.get(item.serie);
+    if (!mapaComp.has(item.componente)) mapaComp.set(item.componente, []);
+    mapaComp.get(item.componente).push(item);
+  });
+
+  porSerie.forEach((mapaComp, serie) => {
+    const blocoSerie = document.createElement('div');
+    blocoSerie.style.cssText = 'margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;';
+
+    const headerSerie = document.createElement('div');
+    headerSerie.style.cssText = 'background:var(--navy);color:#fff;padding:11px 16px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center;';
+    const totalSerie = Array.from(mapaComp.values()).reduce((s, arr) => s + arr.length, 0);
+    const spanSerie = document.createElement('span');
+    spanSerie.textContent = serie.toUpperCase();
+    const spanTotal = document.createElement('span');
+    spanTotal.style.cssText = 'font-size:12px;font-weight:600;opacity:0.9';
+    spanTotal.textContent = totalSerie + ' registro(s)';
+    headerSerie.append(spanSerie, spanTotal);
+    blocoSerie.appendChild(headerSerie);
+
+    mapaComp.forEach((itens, componente) => {
+      const subBox = document.createElement('div');
+      subBox.style.cssText = 'padding:14px 16px;border-top:1px solid var(--line);';
+
+      const profs = [...new Set(itens.map(x => x.professor).filter(Boolean))].join(', ');
+      const titComp = document.createElement('div');
+      titComp.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;';
+
+      const leftStrong = document.createElement('strong');
+      leftStrong.style.cssText = 'color:var(--navy);font-size:14.5px';
+      leftStrong.textContent = componente + ' (' + itens.length + ' estudante(s))';
+
+      const rightProf = document.createElement('span');
+      rightProf.className = 'meta';
+      rightProf.textContent = 'Professor(es): ' + profs;
+
+      titComp.append(leftStrong, rightProf);
+      subBox.appendChild(titComp);
+
+      const wrap = document.createElement('div');
+      wrap.style.overflowX = 'auto';
+      const table = document.createElement('table');
+      table.style.marginTop = '6px';
+      table.innerHTML = '<thead><tr><th>Estudante</th><th>Turma</th><th>Média anual</th><th>Nota PF</th><th>Situação</th></tr></thead>';
+      const tbody = document.createElement('tbody');
+
+      itens.forEach(st => {
+        const tr = document.createElement('tr');
+        const tdNome = document.createElement('td');
+        tdNome.style.fontWeight = '600';
+        tdNome.textContent = st.estudante;
+
+        const tdTurma = document.createElement('td');
+        tdTurma.textContent = st.turma;
+
+        const tdMedia = document.createElement('td');
+        tdMedia.textContent = st.mediaAnual || '—';
+
+        const tdPf = document.createElement('td');
+        tdPf.textContent = st.notaProvaFinal || '—';
+
+        const tdSit = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (st.statusPf === 'APROVADO_PF' ? 'b-green' : st.statusPf === 'RETIDO_PF' ? 'b-red' : 'b-amber');
+        badge.textContent = st.statusPf === 'APROVADO_PF'
+          ? 'Aprovado na PF'
+          : st.statusPf === 'RETIDO_PF'
+            ? 'Abaixo de 6,0 na PF'
+            : 'Aguardando PF';
+        tdSit.appendChild(badge);
+
+        tr.append(tdNome, tdTurma, tdMedia, tdPf, tdSit);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      subBox.appendChild(wrap);
+      blocoSerie.appendChild(subBox);
+    });
+
+    container.appendChild(blocoSerie);
+  });
+}
+
+function exportarProvaFinalCSV() {
+  const filtrados = obterProvaFinalFiltrada();
+  if (!filtrados.length) {
+    aviso('gestaoMsg', 'Não há registros de prova final para exportar com o filtro atual.', 'info');
+    return;
+  }
+  const linhas = [[
+    'Série', 'Componente Curricular', 'Turma', 'Estudante',
+    'Média Anual', 'Nota Prova Final', 'Situação', 'Professor(es)'
+  ]];
+  filtrados.forEach(x => linhas.push([
+    x.serie,
+    x.componente,
+    x.turma,
+    x.estudante,
+    x.mediaAnual,
+    x.notaProvaFinal,
+    x.statusPf === 'APROVADO_PF' ? 'Aprovado na PF' : x.statusPf === 'RETIDO_PF' ? 'Abaixo de 6,0 na PF' : 'Aguardando PF',
+    x.professor
+  ]));
+  baixarCSVElouf('Listagem_Prova_Final_por_Serie_e_Componente.csv', linhas);
+  aviso('gestaoMsg', 'Listagem de prova final exportada com sucesso.', 'success');
+}
+
+/* ================= CONSELHO FINAL ================= */
+function renderizarConselhoFinal(turmasResumo) {
+  const resumoCards = document.getElementById('resumoConselhoFinal');
+  const tbodyTurma = document.getElementById('tabelaResumoConselhoTurma');
+  const selTurma = document.getElementById('filtroCfTurma');
+  if (!resumoCards || !tbodyTurma || !selTurma) return;
+
+  const tot = {
+    total: 0, direto: 0, pf: 0, conselho: 0, pend: 0, aprovados: 0, aguardPf: 0, retidos: 0, apuracao: 0
+  };
+  turmasResumo.forEach(rt => {
+    tot.total += rt.total;
+    tot.direto += rt.aprovadoDireto;
+    tot.pf += rt.aprovadoPf;
+    tot.conselho += rt.aprovadoConselho;
+    tot.pend += rt.aprovadoPendencia;
+    tot.aprovados += rt.totalAprovados;
+    tot.aguardPf += rt.aguardandoPf;
+    tot.retidos += rt.retido;
+    tot.apuracao += rt.emApuracao;
+  });
+
+  resumoCards.replaceChildren();
+  [
+    ['Total estudantes', tot.total, ''],
+    ['Aprovados diretos', tot.direto, 'aprovado'],
+    ['Aprovados na PF', tot.pf, ''],
+    ['Aprov. Conselho', tot.conselho, ''],
+    ['Aprov. c/ pendência', tot.pend, ''],
+    ['Total aprovados', tot.aprovados, 'aprovado'],
+    ['Aguardando PF', tot.aguardPf, 'prova_final'],
+    ['Retidos', tot.retidos, 'retido']
+  ].forEach(([titulo, valor, cls]) => {
+    const card = document.createElement('div');
+    card.className = 'status' + (cls ? ' ' + cls : '');
+    card.style.margin = '0';
+    card.style.padding = '12px 14px';
+    const small = document.createElement('small');
+    small.textContent = titulo.toUpperCase();
+    const b = document.createElement('b');
+    b.style.fontSize = '20px';
+    b.textContent = valor;
+    card.append(small, b);
+    resumoCards.appendChild(card);
+  });
+
+  const turmaAnterior = selTurma.value;
+  tbodyTurma.replaceChildren();
+  selTurma.replaceChildren();
+
+  if (!turmasResumo.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 12;
+    td.textContent = 'Nenhum dado disponível para o Conselho Final.';
+    tr.appendChild(td);
+    tbodyTurma.appendChild(tr);
+  } else {
+    turmasResumo.forEach(rt => {
+      const op = document.createElement('option');
+      op.value = rt.turma;
+      op.textContent = rt.turma + ' (' + rt.totalAprovados + '/' + rt.total + ' aprov.)';
+      selTurma.appendChild(op);
+
+      const tr = document.createElement('tr');
+      const tdTurma = document.createElement('td');
+      tdTurma.style.fontWeight = '700';
+      tdTurma.textContent = rt.turma;
+      tr.appendChild(tdTurma);
+
+      [rt.total, rt.aprovadoDireto, rt.aprovadoPf, rt.aprovadoConselho, rt.aprovadoPendencia, rt.totalAprovados, rt.aguardandoPf, rt.retido, rt.emApuracao]
+        .forEach((v, idx) => {
+          const td = document.createElement('td');
+          td.className = 'num';
+          if (idx === 5) { td.style.fontWeight = '800'; td.style.color = 'var(--green)'; }
+          if (idx === 7 && v > 0) { td.style.fontWeight = '700'; td.style.color = 'var(--red)'; }
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+
+      const tdPct = document.createElement('td');
+      tdPct.className = 'num';
+      tdPct.style.fontWeight = '700';
+      tdPct.textContent = rt.percentualAprovacao + '%';
+      tr.appendChild(tdPct);
+
+      const tdAc = document.createElement('td');
+      tdAc.className = 'no-print';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-mini';
+      btn.textContent = 'VER ALUNOS';
+      btn.addEventListener('click', () => {
+        selTurma.value = rt.turma;
+        document.getElementById('filtroCfSituacao').value = 'TODOS';
+        document.getElementById('filtroCfBusca').value = '';
+        renderizarEstudantesConselho();
+        document.getElementById('boxEstudantesConselho').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      tdAc.appendChild(btn);
+      tr.appendChild(tdAc);
+      tbodyTurma.appendChild(tr);
+    });
+
+    const trTot = document.createElement('tr');
+    trTot.style.cssText = 'background:#f4f7fa;font-weight:800;';
+    const tdTotLbl = document.createElement('td');
+    tdTotLbl.textContent = 'TOTAL GERAL';
+    trTot.appendChild(tdTotLbl);
+    const pctGeral = tot.total ? Math.round(tot.aprovados / tot.total * 1000) / 10 : 0;
+    [tot.total, tot.direto, tot.pf, tot.conselho, tot.pend, tot.aprovados, tot.aguardPf, tot.retidos, tot.apuracao, pctGeral + '%']
+      .forEach(v => {
+        const td = document.createElement('td');
+        td.className = 'num';
+        td.textContent = v;
+        trTot.appendChild(td);
+      });
+    const tdEmpty = document.createElement('td');
+    tdEmpty.className = 'no-print';
+    trTot.appendChild(tdEmpty);
+    tbodyTurma.appendChild(trTot);
+  }
+
+  const opTodas = document.createElement('option');
+  opTodas.value = 'TODAS';
+  opTodas.textContent = 'Todas as turmas';
+  selTurma.appendChild(opTodas);
+
+  if (turmaAnterior && Array.from(selTurma.options).some(o => o.value === turmaAnterior)) {
+    selTurma.value = turmaAnterior;
+  } else if (turmasResumo.length) {
+    selTurma.selectedIndex = 0;
+  }
+
+  renderizarEstudantesConselho();
+}
+
+function obterEstudantesConselhoFiltrados() {
+  const lista = window.dadosAcompanhamentoProfessores?.conselhoEstudantes || [];
+  const turma = document.getElementById('filtroCfTurma').value;
+  const situacao = document.getElementById('filtroCfSituacao').value;
+  const termo = (document.getElementById('filtroCfBusca').value || '').trim().toLowerCase();
+
+  return lista.filter(st => {
+    if (turma && turma !== 'TODAS' && st.turma !== turma) return false;
+    if (situacao && situacao !== 'TODOS' && st.categoria !== situacao) return false;
+    if (termo && !st.estudante.toLowerCase().includes(termo)) return false;
+    return true;
+  });
+}
+
+function renderizarEstudantesConselho() {
+  const tbody = document.getElementById('tabelaConselhoEstudantes');
+  if (!tbody) return;
+  tbody.replaceChildren();
+
+  const lista = obterEstudantesConselhoFiltrados();
+  if (!lista.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 5;
+    td.textContent = 'Nenhum estudante encontrado para o filtro selecionado.';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  lista.forEach(st => {
+    const tr = document.createElement('tr');
+
+    const tdNome = document.createElement('td');
+    tdNome.style.fontWeight = '600';
+    tdNome.textContent = st.estudante;
+
+    const tdTurma = document.createElement('td');
+    tdTurma.style.whiteSpace = 'nowrap';
+    tdTurma.textContent = st.turma;
+
+    const tdSit = document.createElement('td');
+    const info = LABEL_CONSELHO[st.categoria] || { texto: st.categoria, cls: 'b-slate' };
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + info.cls;
+    badge.textContent = info.texto + (st.parcial ? ' *' : '');
+    tdSit.appendChild(badge);
+    if (st.parcial) {
+      const sub = document.createElement('div');
+      sub.style.cssText = 'font-size:10.5px;color:var(--muted);margin-top:2px';
+      sub.textContent = st.lancados + '/' + st.esperados + ' comp. lançados';
+      tdSit.appendChild(sub);
+    }
+
+    const tdDet = document.createElement('td');
+    const det = document.createElement('div');
+    det.className = 'detail-list';
+
+    if (st.decisaoConselho === 'SIM') {
+      const d1 = document.createElement('div');
+      d1.style.color = 'var(--purple)';
+      d1.style.fontWeight = '600';
+      d1.textContent = st.obsConselho || 'Aprovação registrada pelo Conselho de Classe.';
+      det.appendChild(d1);
+    }
+    if (st.compsAprovPf && st.compsAprovPf.length) {
+      const dPf = document.createElement('div');
+      dPf.style.color = 'var(--blue)';
+      dPf.textContent = 'Aprovado na PF: ' + st.compsAprovPf.join('; ');
+      det.appendChild(dPf);
+    }
+    if (st.compsAguardandoPf && st.compsAguardandoPf.length) {
+      const dAg = document.createElement('div');
+      dAg.style.color = 'var(--amber)';
+      dAg.textContent = 'Aguardando PF: ' + st.compsAguardandoPf.join('; ');
+      det.appendChild(dAg);
+    }
+    if (st.compsPendentes && st.compsPendentes.length) {
+      const dPe = document.createElement('div');
+      dPe.style.color = 'var(--red)';
+      dPe.textContent = 'Abaixo de 6,0 pós-PF: ' + st.compsPendentes.join('; ');
+      det.appendChild(dPe);
+    }
+    if (!det.children.length) {
+      det.textContent = st.categoria === 'APROVADO_DIRETO' ? 'Aprovado por média em todos os componentes lançados.' : '—';
+    }
+    tdDet.appendChild(det);
+
+    const tdAc = document.createElement('td');
+    tdAc.className = 'no-print';
+    if (st.decisaoConselho === 'SIM') {
+      const btnRev = document.createElement('button');
+      btnRev.type = 'button';
+      btnRev.className = 'btn-mini btn-danger';
+      btnRev.textContent = 'REVERTER';
+      btnRev.addEventListener('click', () => abrirModalConselho(st, 'NAO'));
+      tdAc.appendChild(btnRev);
+    } else if (st.categoria !== 'APROVADO_DIRETO' && st.categoria !== 'APROVADO_PF') {
+      const btnAp = document.createElement('button');
+      btnAp.type = 'button';
+      btnAp.className = 'btn-mini btn-purple';
+      btnAp.textContent = 'APROVAR NO CONSELHO';
+      btnAp.addEventListener('click', () => abrirModalConselho(st, 'SIM'));
+      tdAc.appendChild(btnAp);
+    } else {
+      const spanOk = document.createElement('span');
+      spanOk.className = 'meta';
+      spanOk.textContent = '—';
+      tdAc.appendChild(spanOk);
+    }
+
+    tr.append(tdNome, tdTurma, tdSit, tdDet, tdAc);
+    tbody.appendChild(tr);
+  });
+}
+
+function abrirModalConselho(st, decisao) {
+  conselhoModalState = { codigo: st.codigo, estudante: st.estudante, decisao };
+  const isAprovar = decisao === 'SIM';
+  document.getElementById('mcTitulo').textContent = isAprovar
+    ? 'Registrar aprovação no Conselho de Classe'
+    : 'Reverter aprovação do Conselho de Classe';
+  document.getElementById('mcNome').textContent = st.estudante;
+  const infoLbl = LABEL_CONSELHO[st.categoria] ? LABEL_CONSELHO[st.categoria].texto : st.categoria;
+  document.getElementById('mcInfo').textContent = 'Turma: ' + st.turma + ' · Situação atual: ' + infoLbl;
+
+  const pendBox = document.getElementById('mcPendencias');
+  pendBox.replaceChildren();
+  if (st.compsPendentes && st.compsPendentes.length) {
+    const p = document.createElement('div');
+    p.style.color = 'var(--red)';
+    p.textContent = 'Abaixo de 6,0 pós-PF: ' + st.compsPendentes.join('; ');
+    pendBox.appendChild(p);
+  }
+  if (st.compsAguardandoPf && st.compsAguardandoPf.length) {
+    const p = document.createElement('div');
+    p.style.color = 'var(--amber)';
+    p.textContent = 'Aguardando PF: ' + st.compsAguardandoPf.join('; ');
+    pendBox.appendChild(p);
+  }
+
+  document.getElementById('mcObservacao').value = '';
+  document.getElementById('mcObservacao').placeholder = isAprovar
+    ? 'Ex.: Ata nº 04/2026 — Aprovado por deliberação do Conselho Final'
+    : 'Motivo da reversão (opcional)';
+  document.getElementById('mcMsg').style.display = 'none';
+
+  const btn = document.getElementById('mcBtnConfirmar');
+  btn.disabled = false;
+  btn.className = isAprovar ? 'btn-purple' : 'btn-danger';
+  btn.textContent = isAprovar ? 'CONFIRMAR APROVAÇÃO' : 'CONFIRMAR REVERSÃO';
+
+  document.getElementById('modalConselho').classList.remove('hidden');
+  document.getElementById('mcObservacao').focus();
+}
+
+function fecharModalConselho() {
+  conselhoModalState = null;
+  document.getElementById('modalConselho').classList.add('hidden');
+}
+
+function confirmarDecisaoConselho() {
+  if (!conselhoModalState) return;
+  const { codigo, decisao } = conselhoModalState;
+  const obs = document.getElementById('mcObservacao').value;
+  const btn = document.getElementById('mcBtnConfirmar');
+  btn.disabled = true;
+  btn.textContent = 'SALVANDO...';
+  document.getElementById('mcMsg').style.display = 'none';
+
+  google.script.run.withSuccessHandler(d => {
+    btn.disabled = false;
+    btn.textContent = decisao === 'SIM' ? 'CONFIRMAR APROVAÇÃO' : 'CONFIRMAR REVERSÃO';
+    if (!d || !d.ok) {
+      const m = document.getElementById('mcMsg');
+      m.textContent = d?.mensagem || 'Não foi possível registrar a decisão.';
+      m.className = 'notice error';
+      m.style.display = 'block';
+      return;
+    }
+    fecharModalConselho();
+    aviso('msgConselhoFinal', d.mensagem, 'success');
+    carregarPainelGestao();
+  }).withFailureHandler(e => {
+    btn.disabled = false;
+    btn.textContent = decisao === 'SIM' ? 'CONFIRMAR APROVAÇÃO' : 'CONFIRMAR REVERSÃO';
+    const m = document.getElementById('mcMsg');
+    m.textContent = e?.message || 'Falha ao comunicar com o servidor.';
+    m.className = 'notice error';
+    m.style.display = 'block';
+  }).registrarDecisaoConselhoGestao(codigo, decisao, obs);
+}
+
+function exportarResumoConselhoCSV() {
+  const lista = window.dadosAcompanhamentoProfessores?.conselhoTurmas || [];
+  if (!lista.length) {
+    aviso('msgConselhoFinal', 'Não há dados para exportar.', 'info');
+    return;
+  }
+  const linhas = [[
+    'Série', 'Turma', 'Estudantes', 'Aprovados Diretos', 'Aprovados na PF',
+    'Aprovados Conselho', 'Aprovados com Pendência', 'Total Aprovados',
+    'Aguardando PF', 'Retidos', 'Em Apuração', '% Aprovação'
+  ]];
+  lista.forEach(rt => linhas.push([
+    rt.serie, rt.turma, rt.total, rt.aprovadoDireto, rt.aprovadoPf,
+    rt.aprovadoConselho, rt.aprovadoPendencia, rt.totalAprovados,
+    rt.aguardandoPf, rt.retido, rt.emApuracao, rt.percentualAprovacao
+  ]));
+  baixarCSVElouf('Conselho_Final_Resumo_por_Turma.csv', linhas);
+  aviso('msgConselhoFinal', 'Resumo do Conselho Final exportado com sucesso.', 'success');
+}
+
+function exportarEstudantesConselhoCSV() {
+  const lista = obterEstudantesConselhoFiltrados();
+  if (!lista.length) {
+    aviso('msgConselhoFinal', 'Nenhum estudante para exportar com o filtro atual.', 'info');
+    return;
+  }
+  const linhas = [[
+    'Série', 'Turma', 'Estudante', 'Situação', 'Parcial',
+    'Aprovados na PF', 'Aguardando PF', 'Abaixo de 6,0 pós-PF', 'Observação Conselho'
+  ]];
+  lista.forEach(st => {
+    const info = LABEL_CONSELHO[st.categoria] ? LABEL_CONSELHO[st.categoria].texto : st.categoria;
+    linhas.push([
+      st.serie,
+      st.turma,
+      st.estudante,
+      info,
+      st.parcial ? 'SIM (' + st.lancados + '/' + st.esperados + ')' : 'NAO',
+      (st.compsAprovPf || []).join(' | '),
+      (st.compsAguardandoPf || []).join(' | '),
+      (st.compsPendentes || []).join(' | '),
+      st.obsConselho || ''
+    ]);
+  });
+  baixarCSVElouf('Conselho_Final_Estudantes.csv', linhas);
+  aviso('msgConselhoFinal', 'Lista de estudantes do Conselho Final exportada com sucesso.', 'success');
+}
+/* ================================================== */
 
 function carregarPainelGestao() {
   if (!contexto) { iniciarProfessor(); return; }
@@ -1015,6 +2569,7 @@ function carregarPainelGestao() {
     if (!d || !d.ok) { aviso('gestaoMsg', d?.mensagem || 'Não foi possível carregar o painel.'); return; }
     document.getElementById('gestaoSubtitulo').textContent = d.escola + ' · Ano letivo ' + d.ano;
     window.dadosAcompanhamentoProfessores = d;
+
     document.getElementById('kEstudantes').textContent = d.totais.estudantes;
     document.getElementById('kTurmas').textContent = d.totais.turmas;
     document.getElementById('kProfessores').textContent = d.totais.professores;
@@ -1022,89 +2577,162 @@ function carregarPainelGestao() {
     document.getElementById('kRegistros').textContent = d.totais.registrosResultado;
     document.getElementById('statusPublicacao').textContent = d.consultasLiberadas ? 'CONSULTAS LIBERADAS' : 'CONSULTAS BLOQUEADAS';
 
-    const sg = document.getElementById('situacoesGestao'); sg.replaceChildren();
+    const sg = document.getElementById('situacoesGestao');
+    sg.replaceChildren();
+    let notaPrev = document.getElementById('notaPreviaSituacao');
+    if (!notaPrev) {
+      notaPrev = document.createElement('p');
+      notaPrev.id = 'notaPreviaSituacao';
+      notaPrev.className = 'intro';
+      sg.parentElement.insertBefore(notaPrev, sg);
+    }
+    notaPrev.textContent = d.estudantesParciais > 0
+      ? 'Prévia parcial baseada apenas nas médias já lançadas (' + d.estudantesParciais + ' estudante(s) ainda aguardam notas em algum componente).'
+      : 'Consolidado final com 100% das médias lançadas.';
+
     const nomes = { APROVADO: 'Aprovados', APROVADO_CONSELHO: 'Aprovados pelo Conselho', APROVADO_COM_PENDENCIA: 'Aprovados com pendência', PROVA_FINAL: 'Aguardando prova final', EM_APURACAO: 'Em apuração', RETIDO: 'Retidos' };
     Object.keys(nomes).forEach(k => {
-      const b = document.createElement('div'); b.className = 'status';
-      const small = document.createElement('small'); small.textContent = nomes[k].toUpperCase();
-      const strong = document.createElement('b'); strong.textContent = d.situacoes[k] || 0;
-      b.append(small, strong); sg.appendChild(b);
+      const b = document.createElement('div');
+      b.className = 'status';
+      b.style.margin = '0';
+      const small = document.createElement('small');
+      small.textContent = nomes[k].toUpperCase();
+      const strong = document.createElement('b');
+      strong.textContent = d.situacoes[k] || 0;
+      b.append(small, strong);
+      sg.appendChild(b);
     });
 
-    const tt = document.getElementById('tabelaTurmas'); tt.replaceChildren();
-    d.turmas.forEach(x => { const tr = document.createElement('tr'); [x.turma, x.total].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tt.appendChild(tr); });
-
-    const tp = document.getElementById('tabelaProgresso'); tp.replaceChildren();
-    const a = d.acompanhamento;
-    let resumo = document.getElementById('resumoLancamentos');
-    if (!resumo) {
-      resumo = document.createElement('div'); resumo.id = 'resumoLancamentos';
-      resumo.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;';
-      tp.closest('.panel').insertBefore(resumo, tp.parentElement.parentElement);
-    }
-    resumo.replaceChildren();
-    [['Conclusão geral', a.percentualGeral + '%'], ['Médias lançadas', a.mediasLancadas], ['Médias pendentes', a.mediasPendentes], ['Lançamentos esperados', a.lancamentosEsperados], ['Provas finais lançadas', a.provasFinaisLancadas]].forEach(([titulo, valor]) => {
-      const card = document.createElement('div'); card.style.cssText = 'background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;';
-      const t = document.createElement('div'); t.textContent = titulo; t.style.cssText = 'font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;';
-      const v = document.createElement('strong'); v.textContent = valor; v.style.cssText = 'font-size:24px;color:var(--navy);';
-      card.append(t, v); resumo.appendChild(card);
-    });
-
-    d.progresso.forEach(x => {
+    const tt = document.getElementById('tabelaTurmas');
+    tt.replaceChildren();
+    d.turmas.forEach(x => {
       const tr = document.createElement('tr');
-      [x.turma, x.componente, x.professores, x.estudantes, x.mediaLancada, x.provaFinalLancada, x.pendentes, x.percentual + '%'].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
-      tp.appendChild(tr);
+      [x.turma, x.total].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tt.appendChild(tr);
     });
 
-    const tprof = document.getElementById('tabelaProfessores'), tdet = document.getElementById('tabelaDetalheProfessores'), tseml = document.getElementById('tabelaSemLancamento');
-    const resumoAtencao = document.getElementById('resumoAtencaoProfessores'), tabelaAtencao = document.getElementById('tabelaAtencaoProfessores'), tabelaPendentesProf = document.getElementById('tabelaComponentesPendentesProfessor');
-    [tprof, tdet, tseml, resumoAtencao, tabelaAtencao, tabelaPendentesProf].forEach(el => el.replaceChildren());
+    const a = d.acompanhamento;
+    const resumo = document.getElementById('resumoLancamentos');
+    resumo.replaceChildren();
+    [['Conclusão geral', a.percentualGeral + '%'], ['Médias lançadas', a.mediasLancadas], ['Médias pendentes', a.mediasPendentes], ['Lançamentos esperados', a.lancamentosEsperados], ['Provas finais', a.provasFinaisLancadas]]
+      .forEach(([titulo, valor]) => {
+        const card = document.createElement('div');
+        card.className = 'status';
+        card.style.margin = '0';
+        const t = document.createElement('small');
+        t.textContent = titulo.toUpperCase();
+        const v = document.createElement('b');
+        v.textContent = valor;
+        card.append(t, v);
+        resumo.appendChild(card);
+      });
 
-    const listaProfessores = d.progressoProfessores || [];
+    const tabelaTurmas = document.getElementById('tabelaProgressoTurmas');
+    const selTurma = document.getElementById('filtroTurmaProgresso');
+    const turmaAnterior = selTurma.value;
+    tabelaTurmas.replaceChildren();
+    selTurma.replaceChildren();
+
+    (d.progressoTurmas || []).forEach(x => {
+      const op = document.createElement('option');
+      op.value = x.turma;
+      op.textContent = x.turma + ' (' + x.percentual + '%)';
+      selTurma.appendChild(op);
+
+      const tr = document.createElement('tr');
+      [x.turma, x.componentes, x.estudantes, x.mediasLancadas + '/' + x.lancamentosEsperados, x.mediasPendentes]
+        .forEach(valor => { const td = document.createElement('td'); td.textContent = valor; tr.appendChild(td); });
+
+      const tdPct = document.createElement('td');
+      tdPct.innerHTML = '<span class="pbar"><span style="width:' + Math.min(100, x.percentual) + '%"></span></span><strong>' + x.percentual + '%</strong>';
+      tr.appendChild(tdPct);
+
+      const tdAc = document.createElement('td');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-mini';
+      btn.textContent = 'VER COMPONENTES';
+      btn.addEventListener('click', () => selecionarTurmaProgresso(x.turma));
+      tdAc.appendChild(btn);
+      tr.appendChild(tdAc);
+      tabelaTurmas.appendChild(tr);
+    });
+
+    const opTodas = document.createElement('option');
+    opTodas.value = 'TODAS';
+    opTodas.textContent = 'Todas as turmas';
+    selTurma.appendChild(opTodas);
+
+    if (turmaAnterior && Array.from(selTurma.options).some(o => o.value === turmaAnterior)) {
+      selTurma.value = turmaAnterior;
+    } else if (selTurma.options.length) {
+      selTurma.selectedIndex = 0;
+    }
+    renderizarProgressoComponentes();
+
+    const resumoAtencao = document.getElementById('resumoAtencaoProfessores');
+    const selProfDet = document.getElementById('filtroProfDetalhe');
+    const profAnterior = selProfDet.value;
+    resumoAtencao.replaceChildren();
+    selProfDet.replaceChildren();
+    const opProf0 = document.createElement('option');
+    opProf0.value = '';
+    opProf0.textContent = 'Todos os professores';
+    selProfDet.appendChild(opProf0);
+
+    const listaProfessores = (d.progressoProfessores || []).filter(p => Number(p.quantidadeComponentes || 0) > 0 && Number(p.lancamentosEsperados || 0) > 0);
+    listaProfessores.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.email;
+      o.textContent = p.professor;
+      selProfDet.appendChild(o);
+    });
+    if (profAnterior) selProfDet.value = profAnterior;
+
     const contagem = {
       sem: listaProfessores.filter(p => Number(p.percentual || 0) === 0).length,
       prioridade: listaProfessores.filter(p => Number(p.percentual || 0) > 0 && Number(p.percentual || 0) < 50).length,
       atencao: listaProfessores.filter(p => Number(p.percentual || 0) >= 50 && Number(p.percentual || 0) < 80).length,
       emDia: listaProfessores.filter(p => Number(p.percentual || 0) >= 80).length
     };
-    [['Sem lançamentos', contagem.sem, '#fdeeee', '#9e222d'], ['Atenção prioritária', contagem.prioridade, '#fdeeee', '#9e222d'], ['Atenção', contagem.atencao, '#fff6e5', '#8f5b0c'], ['Em dia', contagem.emDia, '#e8f5ee', '#146c43']].forEach(item => {
-      const card = document.createElement('div'); card.style.cssText = 'border:1px solid var(--line);border-radius:9px;padding:12px;background:' + item[2] + ';color:' + item[3];
-      const label = document.createElement('div'); label.textContent = item[0]; label.style.cssText = 'font-size:12px;font-weight:bold';
-      const value = document.createElement('strong'); value.textContent = item[1]; value.style.cssText = 'display:block;font-size:25px;margin-top:5px';
-      card.append(label, value); resumoAtencao.appendChild(card);
-    });
-
-    listaProfessores.filter(p => Number(p.percentual || 0) < 80).sort((a, b) => Number(a.percentual || 0) - Number(b.percentual || 0)).forEach(p => {
-      const status = Number(p.percentual || 0) === 0 ? 'Sem lançamentos' : Number(p.percentual || 0) < 50 ? 'Atenção prioritária' : 'Atenção';
-      const tr = document.createElement('tr');
-      [status, p.professor, p.email, (p.turmas || []).join(', '), p.mediasLancadas, p.mediasPendentes, (p.percentual || 0) + '%'].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
-      tabelaAtencao.appendChild(tr);
-      (p.componentes || []).filter(c => Number(c.mediasLancadas || 0) === 0).forEach(c => {
-        const linha = document.createElement('tr');
-        [p.professor, c.turma, c.componente, c.estudantes, c.mediasLancadas, c.mediasPendentes].forEach(v => { const td = document.createElement('td'); td.textContent = v; linha.appendChild(td); });
-        tabelaPendentesProf.appendChild(linha);
+    [['Sem lançamentos', contagem.sem, '#fdeeee', '#9e222d'], ['Atenção prioritária', contagem.prioridade, '#fdeeee', '#9e222d'], ['Atenção', contagem.atencao, '#fff6e5', '#8f5b0c'], ['Em dia', contagem.emDia, '#e8f5ee', '#146c43']]
+      .forEach(item => {
+        const card = document.createElement('div');
+        card.style.cssText = 'border:1px solid var(--line);border-radius:9px;padding:12px;background:' + item[2] + ';color:' + item[3];
+        const label = document.createElement('div');
+        label.textContent = item[0];
+        label.style.cssText = 'font-size:12px;font-weight:bold';
+        const value = document.createElement('strong');
+        value.textContent = item[1];
+        value.style.cssText = 'display:block;font-size:24px;margin-top:4px';
+        card.append(label, value);
+        resumoAtencao.appendChild(card);
       });
-    });
 
-    listaProfessores.forEach(p => {
-      const tr = document.createElement('tr');
-      [p.professor, (p.turmas || []).join(', '), p.quantidadeComponentes, p.lancamentosEsperados, p.mediasLancadas, p.mediasPendentes, p.provasFinaisLancadas, p.componentesSemLancamento, p.percentual + '%'].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
-      tprof.appendChild(tr);
-      (p.componentes || []).forEach(c => {
-        const linha = document.createElement('tr');
-        [p.professor, p.email, c.turma, c.componente, c.estudantes, c.mediasLancadas, c.mediasPendentes, c.provasFinaisLancadas, c.percentual + '%'].forEach(v => { const td = document.createElement('td'); td.textContent = v; linha.appendChild(td); });
-        tdet.appendChild(linha);
-      });
-    });
+    filtrarTabelaProfessores();
+    renderizarDetalheProfessor();
 
+    const tseml = document.getElementById('tabelaSemLancamento');
+    tseml.replaceChildren();
     (d.componentesSemLancamento || []).forEach(c => {
       const tr = document.createElement('tr');
-      [c.turma, c.componente, c.professores, c.estudantes, c.mediasPendentes].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      [c.turma, c.componente, c.professores, c.estudantes, c.mediasPendentes]
+        .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
       tseml.appendChild(tr);
     });
 
-    const ta = document.getElementById('tabelaAuditoria'); ta.replaceChildren();
-    d.recentes.forEach(x => { const tr = document.createElement('tr'); [x.data, x.professor, x.codigo, x.turma, x.componente, x.campo, x.anterior, x.novo].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); ta.appendChild(tr); });
+    const ta = document.getElementById('tabelaAuditoria');
+    ta.replaceChildren();
+    d.recentes.forEach(x => {
+      const tr = document.createElement('tr');
+      [x.data, x.professor, x.codigo, x.turma, x.componente, x.campo, x.anterior, x.novo]
+        .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      ta.appendChild(tr);
+    });
+
+    inicializarFiltrosProvaFinal(d.provaFinalLista || []);
+    renderizarListaProvaFinal();
+    renderizarConselhoFinal(d.conselhoTurmas || []);
 
     aviso('gestaoMsg', 'Painel atualizado.', 'success');
     carregarRegistrosAcompanhamentoGestao();
@@ -1113,28 +2741,58 @@ function carregarPainelGestao() {
 }
 
 let dadosAtribuicoesGestao = null;
+
 function carregarDadosAtribuicoes() {
   if (!contexto || !contexto.ehGestor) return;
+  aviso('atribuicaoGestaoMsg', 'Carregando professores, turmas e componentes...', 'info');
   google.script.run.withSuccessHandler(d => {
-    if (!d || !d.ok) { aviso('atribuicaoGestaoMsg', d?.mensagem || 'Erro ao carregar listas.'); return; }
+    if (!d || !d.ok) { aviso('atribuicaoGestaoMsg', d?.mensagem || 'Não foi possível carregar as listas.'); return; }
     dadosAtribuicoesGestao = d;
-    const sp = document.getElementById('atrProfessorGestao'), st = document.getElementById('atrTurmaGestao');
-    sp.replaceChildren(); st.replaceChildren();
-    const op0 = document.createElement('option'); op0.value = ''; op0.textContent = 'Selecione o professor'; sp.appendChild(op0);
-    d.professores.forEach(p => { const o = document.createElement('option'); o.value = p.email; o.textContent = p.nome + ' — ' + p.email; sp.appendChild(o); });
-    const ot = document.createElement('option'); ot.value = ''; ot.textContent = 'Selecione a turma'; st.appendChild(ot);
-    d.turmas.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; st.appendChild(o); });
+    const sp = document.getElementById('atrProfessorGestao');
+    const st = document.getElementById('atrTurmaGestao');
+    sp.replaceChildren();
+    st.replaceChildren();
+    const op0 = document.createElement('option');
+    op0.value = '';
+    op0.textContent = 'Selecione o professor';
+    sp.appendChild(op0);
+    d.professores.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.email;
+      o.textContent = p.nome + ' — ' + p.email;
+      sp.appendChild(o);
+    });
+    const ot = document.createElement('option');
+    ot.value = '';
+    ot.textContent = 'Selecione a turma';
+    st.appendChild(ot);
+    d.turmas.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t;
+      o.textContent = t;
+      st.appendChild(o);
+    });
     atualizarComponentesGestao();
-    aviso('atribuicaoGestaoMsg', 'Listas atualizadas.', 'success');
-  }).withFailureHandler(e => aviso('atribuicaoGestaoMsg', e?.message || 'Falha.')).listarDadosAtribuicoesGestao();
+    aviso('atribuicaoGestaoMsg', 'Listas atualizadas. ' + d.professores.length + ' professor(es) ativo(s), ' + d.turmas.length + ' turma(s).', 'success');
+  }).withFailureHandler(e => aviso('atribuicaoGestaoMsg', e?.message || 'Falha ao carregar listas.')).listarDadosAtribuicoesGestao();
 }
 
 function atualizarComponentesGestao() {
-  const st = document.getElementById('atrTurmaGestao'), sc = document.getElementById('atrComponenteGestao');
-  sc.replaceChildren(); const o = document.createElement('option'); o.value = ''; o.textContent = 'Selecione o componente'; sc.appendChild(o);
+  const st = document.getElementById('atrTurmaGestao');
+  const sc = document.getElementById('atrComponenteGestao');
+  sc.replaceChildren();
+  const o = document.createElement('option');
+  o.value = '';
+  o.textContent = 'Selecione o componente';
+  sc.appendChild(o);
   if (!dadosAtribuicoesGestao || !st.value) return;
   const comps = [...new Set(dadosAtribuicoesGestao.componentes.filter(x => x.turma === st.value).map(x => x.componente))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-  comps.forEach(c => { const op = document.createElement('option'); op.value = c; op.textContent = c; sc.appendChild(op); });
+  comps.forEach(c => {
+    const op = document.createElement('option');
+    op.value = c;
+    op.textContent = c;
+    sc.appendChild(op);
+  });
 }
 
 function salvarAtribuicaoPeloPainel() {
@@ -1142,48 +2800,84 @@ function salvarAtribuicaoPeloPainel() {
   const turma = document.getElementById('atrTurmaGestao').value;
   const componente = document.getElementById('atrComponenteGestao').value;
   if (!email || !turma || !componente) { aviso('atribuicaoGestaoMsg', 'Selecione professor, turma e componente.'); return; }
+  const nome = document.getElementById('atrProfessorGestao').selectedOptions[0].textContent;
+  if (!confirm('Confirma atribuir ' + nome + ' a ' + componente + ' — ' + turma + '?')) return;
   google.script.run.withSuccessHandler(d => {
-    aviso('atribuicaoGestaoMsg', d?.mensagem || 'Concluído.', d?.ok ? 'success' : 'error');
+    aviso('atribuicaoGestaoMsg', d?.mensagem || 'Operação concluída.', d?.ok ? 'success' : 'error');
     if (d?.ok) { carregarDadosAtribuicoes(); carregarPainelGestao(); }
-  }).withFailureHandler(e => aviso('atribuicaoGestaoMsg', e?.message || 'Falha.')).salvarAtribuicaoGestao(email, turma, componente);
+  }).withFailureHandler(e => aviso('atribuicaoGestaoMsg', e?.message || 'Falha ao salvar atribuição.')).salvarAtribuicaoGestao(email, turma, componente);
 }
 
 function baixarCSVElouf(nome, linhas) {
   const csv = linhas.map(l => l.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
   const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nome;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function obterProfessoresOrdenadosElouf() {
+  const dados = window.dadosAcompanhamentoProfessores;
+  if (!dados) {
+    aviso('gestaoMsg', 'Atualize o painel antes de exportar.', 'info');
+    return null;
+  }
+  return [...(dados.progressoProfessores || [])]
+    .filter(p => Number(p.quantidadeComponentes || 0) > 0 && Number(p.lancamentosEsperados || 0) > 0)
+    .sort((a, b) => Number(a.percentual || 0) - Number(b.percentual || 0) || String(a.professor || '').localeCompare(String(b.professor || ''), 'pt-BR'));
+}
+
 function exportarResumoProfessores() {
-  const dados = window.dadosAcompanhamentoProfessores; if (!dados) return;
-  const linhas = [['Professor', 'E-mail', 'Turmas', 'Componentes', 'Esperados', 'Lançadas', 'Pendentes', 'Provas finais', 'Sem lançamento', 'Conclusão (%)']];
-  (dados.progressoProfessores || []).forEach(p => linhas.push([p.professor, p.email, (p.turmas || []).length, p.quantidadeComponentes, p.lancamentosEsperados, p.mediasLancadas, p.mediasPendentes, p.provasFinaisLancadas, p.componentesSemLancamento, p.percentual]));
-  baixarCSVElouf('Resumo_por_Professor_' + ESCOLA_SLUG + '.csv', linhas);
+  const professores = obterProfessoresOrdenadosElouf();
+  if (!professores) return;
+  const linhas = [[
+    'Professor', 'E-mail', 'Quantidade de turmas', 'Quantidade de componentes',
+    'Lançamentos esperados', 'Médias lançadas', 'Médias pendentes',
+    'Provas finais lançadas', 'Componentes sem lançamento', 'Conclusão (%)'
+  ]];
+  professores.forEach(p => linhas.push([
+    p.professor, p.email, (p.turmas || []).length, p.quantidadeComponentes,
+    p.lancamentosEsperados, p.mediasLancadas, p.mediasPendentes,
+    p.provasFinaisLancadas, p.componentesSemLancamento, p.percentual
+  ]));
+  baixarCSVElouf('Portal_Elouf_Resumo_por_Professor.csv', linhas);
+  aviso('gestaoMsg', 'Resumo por professor exportado. Abra o CSV no Excel.', 'success');
 }
 
 function exportarDetalhamentoProfessores() {
-  const dados = window.dadosAcompanhamentoProfessores; if (!dados) return;
-  const linhas = [['Professor', 'E-mail', 'Turma', 'Componente', 'Estudantes', 'Lançadas', 'Pendentes', 'Provas finais', 'Conclusão (%)']];
-  (dados.progressoProfessores || []).forEach(p => (p.componentes || []).forEach(c => linhas.push([p.professor, p.email, c.turma, c.componente, c.estudantes, c.mediasLancadas, c.mediasPendentes, c.provasFinaisLancadas, c.percentual])));
-  baixarCSVElouf('Detalhamento_por_Componente_' + ESCOLA_SLUG + '.csv', linhas);
+  const professores = obterProfessoresOrdenadosElouf();
+  if (!professores) return;
+  const linhas = [[
+    'Professor', 'E-mail', 'Turma', 'Componente', 'Estudantes',
+    'Médias lançadas', 'Médias pendentes', 'Provas finais lançadas', 'Conclusão (%)'
+  ]];
+  professores.forEach(p => (p.componentes || []).forEach(c => linhas.push([
+    p.professor, p.email, c.turma, c.componente, c.estudantes,
+    c.mediasLancadas, c.mediasPendentes, c.provasFinaisLancadas, c.percentual
+  ])));
+  baixarCSVElouf('Portal_Elouf_Detalhamento_por_Componente.csv', linhas);
+  aviso('gestaoMsg', 'Detalhamento por componente exportado. Abra o CSV no Excel.', 'success');
 }
 
 function mudarPublicacao(status) {
-  if (!confirm('Confirma ' + (status === 'SIM' ? 'liberar' : 'bloquear') + ' as consultas?')) return;
+  if (!confirm('Confirma ' + (status === 'SIM' ? 'liberar' : 'bloquear') + ' as consultas dos estudantes e responsáveis?')) return;
   google.script.run.withSuccessHandler(d => {
-    aviso('gestaoMsg', d?.mensagem || 'Concluído.', d?.ok ? 'success' : 'error');
+    aviso('gestaoMsg', d?.mensagem || 'Operação concluída.', d?.ok ? 'success' : 'error');
     if (d?.ok) carregarPainelGestao();
-  }).withFailureHandler(e => aviso('gestaoMsg', e?.message || 'Falha.')).alterarPublicacaoPainel(status);
+  }).withFailureHandler(e => aviso('gestaoMsg', e?.message || 'Falha ao alterar publicação.')).alterarPublicacaoPainel(status);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  carregarIdentidadeVisual();
   const p = document.getElementById('painelGerenciarEstudantes');
   if (p) p.addEventListener('toggle', () => { if (p.open && contexto?.ehGestor) carregarEstudantesGestao(); });
   const f = document.getElementById('filtroEstudantesGestao');
   if (f) f.addEventListener('keydown', e => { if (e.key === 'Enter') carregarEstudantesGestao(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModalConselho(); });
 });
 </script>
 </body>
